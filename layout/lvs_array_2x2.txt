@@ -1,0 +1,29 @@
+Flattening unmatched subcell sram6t_t in circuit sram_array_2x2 (0)(4 instances)
+Flattening unmatched subcell 01_6t_sram_cell in circuit sram_array_2x2_sch (1)(4 instances)
+
+Subcircuit summary:
+Circuit 1: sram_array_2x2                  |Circuit 2: sram_array_2x2_sch              
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (8)                |sky130_fd_pr__pfet_01v8 (8)                
+sky130_fd_pr__nfet_01v8 (16)               |sky130_fd_pr__nfet_01v8 (16)               
+Number of devices: 24                      |Number of devices: 24                      
+Number of nets: 16                         |Number of nets: 16                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: sram_array_2x2                  |Circuit 2: sram_array_2x2_sch              
+-------------------------------------------|-------------------------------------------
+GND                                        |GND                                        
+VDD                                        |VDD                                        
+WL1                                        |WL1                                        
+WL0                                        |WL0                                        
+BLB1                                       |BLB1                                       
+BL1                                        |BL1                                        
+BLB0                                       |BLB0                                       
+BL0                                        |BL0                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sram_array_2x2 and sram_array_2x2_sch are equivalent.
+Circuits match uniquely.

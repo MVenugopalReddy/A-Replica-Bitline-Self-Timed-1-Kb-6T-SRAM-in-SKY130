@@ -1,0 +1,69 @@
+* ============================================================
+* Testbench: 6T SRAM cell (Sky130A, TT corner, VDD = 1.8 V)
+* Sequence: write 1 -> hold -> write 0 -> hold -> read 0
+* ============================================================
+.lib /home/venugopal/VLSI/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* ---- 6T cell (same connections as the verified Xschem netlist) ----
+.subckt sram6t BL BLB WL VDD GND
+XP1 Q  QB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN1 Q  QB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XP2 QB Q  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN2 QB Q  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XN3 BL  WL Q  GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+XN4 BLB WL QB GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+.ends
+
+* ---- Device under test ----
+Xcell bl blb wl vdd 0 sram6t
+
+* ---- Supply ----
+VDD vdd 0 1.8
+
+* ---- Bit-line capacitance (models a column of cells) ----
+CBL  bl  0 50f
+CBLB blb 0 50f
+
+* ---- Ideal switch model used for drivers ----
+.model sw sw vt=0.9 vh=0.1 ron=100 roff=1e12
+
+* ---- Precharge: connects bit lines to VDD while PRE is high ----
+VPRE pre 0 PWL(0 1.8  1n 1.8 1.05n 0  3n 0 3.05n 1.8  6n 1.8 6.05n 0  8n 0 8.05n 1.8  10.5n 1.8 10.55n 0)
+SPRE1 vdd bl  pre 0 sw
+SPRE2 vdd blb pre 0 sw
+
+* ---- Write driver: forces BL/BLB while WEN is high ----
+VWEN wen 0 PWL(0 0  1n 0 1.05n 1.8  3n 1.8 3.05n 0  6n 0 6.05n 1.8  8n 1.8 8.05n 0)
+VDIN  din  0 PWL(0 1.8  5n 1.8 5.05n 0)
+VDINB dinb 0 PWL(0 0    5n 0   5.05n 1.8)
+SWR1 din  bl  wen 0 sw
+SWR2 dinb blb wen 0 sw
+
+* ---- Word line ----
+VWL wl 0 PWL(0 0  1.2n 0 1.25n 1.8  2.8n 1.8 2.85n 0  6.2n 0 6.25n 1.8  7.8n 1.8 7.85n 0  10.6n 0 10.65n 1.8  12.5n 1.8 12.55n 0)
+
+* ---- Start with the cell holding 0 (Q=0, QB=1) ----
+.ic V(Xcell.Q)=0 V(Xcell.QB)=1.8
+
+.tran 5p 13n uic
+
+* ---- Measurements ----
+* Write-1 delay: WL rises (50%) -> Q rises to 50%
+.meas tran t_write1 TRIG v(wl) VAL=0.9 RISE=1 TARG v(Xcell.Q) VAL=0.9 RISE=1
+* Write-0 delay: WL rises (50%) -> Q falls to 50%
+.meas tran t_write0 TRIG v(wl) VAL=0.9 RISE=2 TARG v(Xcell.Q) VAL=0.9 FALL=1
+* Read delay: WL rises (50%) -> BL drops 100 mV below VDD
+.meas tran t_read TRIG v(wl) VAL=0.9 RISE=3 TARG v(bl) VAL=1.7 FALL=1 TD=10.5n
+* Read disturb: highest voltage the stored 0 reaches during read
+.meas tran q_bump MAX v(Xcell.Q) FROM=10.6n TO=12.5n
+* Hold check: Q value in middle of each hold
+.meas tran q_hold1 FIND v(Xcell.Q) AT=4.5n
+.meas tran q_hold0 FIND v(Xcell.Q) AT=9n
+
+.control
+run
+set color0=white
+plot v(wl)+8 v(Xcell.Q)+4 v(Xcell.QB)+4 v(bl) v(blb) title '6T SRAM: WL (top), Q/QB (middle), BL/BLB (bottom)'
+wrdata 6t_sram_waveforms.txt v(wl) v(Xcell.Q) v(Xcell.QB) v(bl) v(blb)
+.endc
+.end

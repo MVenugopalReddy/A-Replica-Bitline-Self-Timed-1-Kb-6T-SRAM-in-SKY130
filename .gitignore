@@ -1,0 +1,25 @@
+# Simulator raw output (large, can be regenerated)
+*.raw
+*.log.bak
+spiceinit*
+
+# Magic / netgen temporary files
+*.ext
+*.res.ext
+*.sim
+*.nodes
+comp.out.bak
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+*~
+*.swp
+.DS_Store
+Thumbs.db
+
+# Archives (publish the folders, not zips)
+*.tar.gz
+*.zip

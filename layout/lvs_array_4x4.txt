@@ -1,0 +1,35 @@
+Flattening unmatched subcell sram6t_t in circuit sram_array_4x4 (0)(16 instances)
+Flattening unmatched subcell 01_6t_sram_cell in circuit sram_array_4x4_sch (1)(16 instances)
+
+Subcircuit summary:
+Circuit 1: sram_array_4x4                  |Circuit 2: sram_array_4x4_sch              
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (32)               |sky130_fd_pr__pfet_01v8 (32)               
+sky130_fd_pr__nfet_01v8 (64)               |sky130_fd_pr__nfet_01v8 (64)               
+Number of devices: 96                      |Number of devices: 96                      
+Number of nets: 46                         |Number of nets: 46                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: sram_array_4x4                  |Circuit 2: sram_array_4x4_sch              
+-------------------------------------------|-------------------------------------------
+GND                                        |GND                                        
+VDD                                        |VDD                                        
+WL1                                        |WL1                                        
+WL0                                        |WL0                                        
+WL3                                        |WL3                                        
+WL2                                        |WL2                                        
+BLB1                                       |BLB1                                       
+BL1                                        |BL1                                        
+BLB0                                       |BLB0                                       
+BL0                                        |BL0                                        
+BLB3                                       |BLB3                                       
+BL3                                        |BL3                                        
+BLB2                                       |BLB2                                       
+BL2                                        |BL2                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sram_array_4x4 and sram_array_4x4_sch are equivalent.
+Circuits match uniquely.

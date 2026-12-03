@@ -1,0 +1,36 @@
+v {xschem version=3.4.4 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+E {}
+L 4 -60 -50 60 -50 {}
+L 4 60 -50 60 50 {}
+L 4 60 50 -60 50 {}
+L 4 -60 50 -60 -50 {}
+L 4 -40 -70 -40 -50 {}
+L 4 40 -70 40 -50 {}
+L 4 -80 0 -60 0 {}
+L 4 60 -20 80 -20 {}
+L 4 60 20 80 20 {}
+L 4 -20 50 -20 70 {}
+L 4 20 50 20 70 {}
+B 5 -42.5 -72.5 -37.5 -67.5 {name=BL dir=inout}
+B 5 37.5 -72.5 42.5 -67.5 {name=BLB dir=inout}
+B 5 -82.5 -2.5 -77.5 2.5 {name=SAE dir=inout}
+B 5 77.5 -22.5 82.5 -17.5 {name=DOUT dir=inout}
+B 5 77.5 17.5 82.5 22.5 {name=DOUTB dir=inout}
+B 5 -22.5 67.5 -17.5 72.5 {name=VDD dir=inout}
+B 5 17.5 67.5 22.5 72.5 {name=GND dir=inout}
+T {BL} -50 -46 0 0 0.2 0.2 {}
+T {BLB} 50 -46 0 1 0.2 0.2 {}
+T {SAE} -55 -6 0 0 0.2 0.2 {}
+T {DOUT} 55 -26 0 1 0.2 0.2 {}
+T {DOUTB} 55 14 0 1 0.2 0.2 {}
+T {VDD} -35 32 0 0 0.15 0.15 {}
+T {GND} 5 32 0 0 0.15 0.15 {}
+T {SENSE AMP} -35 -6 0 0 0.2 0.2 {}
+T {@name} 65 -65 0 0 0.2 0.2 {}

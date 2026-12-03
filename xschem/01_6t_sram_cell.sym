@@ -1,0 +1,30 @@
+v {xschem version=3.4.4 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+E {}
+L 4 -60 -40 60 -40 {}
+L 4 60 -40 60 40 {}
+L 4 60 40 -60 40 {}
+L 4 -60 40 -60 -40 {}
+L 4 -80 0 -60 0 {}
+L 4 60 0 80 0 {}
+L 4 0 -60 0 -40 {}
+L 4 0 40 0 60 {}
+L 4 -80 -20 -60 -20 {}
+B 5 -82.5 -2.5 -77.5 2.5 {name=BL dir=inout}
+B 5 77.5 -2.5 82.5 2.5 {name=BLB dir=inout}
+B 5 -82.5 -22.5 -77.5 -17.5 {name=WL dir=inout}
+B 5 -2.5 -62.5 2.5 -57.5 {name=VDD dir=inout}
+B 5 -2.5 57.5 2.5 62.5 {name=GND dir=inout}
+T {BL} -55 -6 0 0 0.2 0.2 {}
+T {BLB} 55 -6 0 1 0.2 0.2 {}
+T {WL} -55 -26 0 0 0.2 0.2 {}
+T {VDD} 5 -36 0 0 0.2 0.2 {}
+T {GND} 5 24 0 0 0.2 0.2 {}
+T {6T SRAM} -30 8 0 0 0.25 0.25 {}
+T {@name} 65 -55 0 0 0.2 0.2 {}

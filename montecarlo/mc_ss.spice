@@ -1,0 +1,51 @@
+* sense-amplifier offset Monte Carlo (ss_mm, 300 samples)
+.lib /home/venugopal/VLSI/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice ss_mm
+.subckt sense_amp BL BLB SAE DOUT DOUTB VDD GND
+XMP3 SO  SAE BL  VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0
+XMP4 SOB SAE BLB VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0
+XMP1 SO  SOB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5
+XMN1 SO  SOB TAIL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+XMP2 SOB SO  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5
+XMN2 SOB SO  TAIL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+XMN3 TAIL SAE GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0
+XMP5 DOUT  SOB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84
+XMN5 DOUT  SOB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42
+XMP6 DOUTB SO  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84
+XMN6 DOUTB SO  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42
+.ends
+VDD vdd 0 1.8
+VBL  bl  0 1.8
+VBLB blb 0 1.8
+VSAE sae 0 PWL(0 0 0.2n 0 0.25n 1.8)
+Xsa bl blb sae dout doutb vdd 0 sense_amp
+CDO dout 0 5f
+CDOB doutb 0 5f
+.control
+let n = 0
+let nmax = 300
+while n < nmax
+  setseed $&n
+  reset
+  let lo = -0.15
+  let hi = 0.15
+  let it = 0
+  while it < 11
+    let mid = (lo + hi)/2
+    let vb = 1.8 - mid
+    alter vblb dc = $&vb
+    tran 2p 0.5n
+    let d = v(dout)[length(v(dout))-1]
+    if d > 0.9
+      let hi = mid
+    else
+      let lo = mid
+    end
+    let it = it + 1
+    destroy all
+  end
+  let off_mv = (lo + hi)/2*1000
+  echo "OFFSET $&n $&off_mv"
+  let n = n + 1
+end
+.endc
+.end

@@ -1,0 +1,30 @@
+* NGSPICE file created from sram_array_4x4.ext - technology: sky130A
+
+.subckt sram6t_t BL BLB WL VDD GND
+X0 Q QB VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1176 pd=1.4 as=0.1176 ps=1.4 w=0.42 l=0.15
+X1 GND Q QB GND sky130_fd_pr__nfet_01v8 ad=0.28 pd=2.56 as=0.28 ps=2.56 w=1 l=0.15
+X2 BLB WL QB GND sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.56 as=0.14 ps=1.56 w=0.5 l=0.15
+X3 Q QB GND GND sky130_fd_pr__nfet_01v8 ad=0.28 pd=2.56 as=0.28 ps=2.56 w=1 l=0.15
+X4 VDD Q QB VDD sky130_fd_pr__pfet_01v8 ad=0.1176 pd=1.4 as=0.1176 ps=1.4 w=0.42 l=0.15
+X5 Q WL BL GND sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.56 as=0.14 ps=1.56 w=0.5 l=0.15
+.ends
+
+.subckt sram_array_4x4 BL0 BLB0 BL1 BLB1 BL2 BLB2 BL3 BLB3 WL0 WL1 WL2 WL3 VDD GND
+Xsram6t_t_10 BL2 BLB2 WL2 VDD GND sram6t_t
+Xsram6t_t_11 BL3 BLB3 WL2 VDD GND sram6t_t
+Xsram6t_t_12 BL0 BLB0 WL3 VDD GND sram6t_t
+Xsram6t_t_0 BL0 BLB0 WL0 VDD GND sram6t_t
+Xsram6t_t_13 BL1 BLB1 WL3 VDD GND sram6t_t
+Xsram6t_t_1 BL1 BLB1 WL0 VDD GND sram6t_t
+Xsram6t_t_14 BL2 BLB2 WL3 VDD GND sram6t_t
+Xsram6t_t_2 BL2 BLB2 WL0 VDD GND sram6t_t
+Xsram6t_t_15 BL3 BLB3 WL3 VDD GND sram6t_t
+Xsram6t_t_3 BL3 BLB3 WL0 VDD GND sram6t_t
+Xsram6t_t_4 BL0 BLB0 WL1 VDD GND sram6t_t
+Xsram6t_t_6 BL2 BLB2 WL1 VDD GND sram6t_t
+Xsram6t_t_5 BL1 BLB1 WL1 VDD GND sram6t_t
+Xsram6t_t_7 BL3 BLB3 WL1 VDD GND sram6t_t
+Xsram6t_t_8 BL0 BLB0 WL2 VDD GND sram6t_t
+Xsram6t_t_9 BL1 BLB1 WL2 VDD GND sram6t_t
+.ends
+

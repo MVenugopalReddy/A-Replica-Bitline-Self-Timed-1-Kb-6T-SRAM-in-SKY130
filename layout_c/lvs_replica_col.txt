@@ -1,0 +1,30 @@
+Flattening unmatched subcell sram6t_d in circuit replica_col (0)(22 instances)
+Flattening unmatched subcell sram6t_r in circuit replica_col (0)(10 instances)
+Flattening unmatched subcell rep6t in circuit replica_col_sch (1)(10 instances)
+Flattening unmatched subcell 01_6t_sram_cell in circuit replica_col_sch (1)(22 instances)
+Class replica_col:  Merged 9 devices.
+Class replica_col_sch:  Merged 9 devices.
+
+Subcircuit summary:
+Circuit 1: replica_col                     |Circuit 2: replica_col_sch                 
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (119)              |sky130_fd_pr__nfet_01v8 (119)              
+sky130_fd_pr__pfet_01v8 (64)               |sky130_fd_pr__pfet_01v8 (64)               
+Number of devices: 183                     |Number of devices: 183                     
+Number of nets: 59                         |Number of nets: 59                         
+---------------------------------------------------------------------------------------
+Netlists match with 14 symmetries.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: replica_col                     |Circuit 2: replica_col_sch                 
+-------------------------------------------|-------------------------------------------
+RWL                                        |RWL                                        
+RBLB                                       |RBLB                                       
+GND                                        |GND                                        
+VDD                                        |VDD                                        
+RBL                                        |RBL                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes replica_col and replica_col_sch are equivalent.
+Circuits match uniquely.

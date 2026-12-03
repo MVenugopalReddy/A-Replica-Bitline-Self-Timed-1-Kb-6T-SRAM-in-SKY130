@@ -1,0 +1,903 @@
+* NGSPICE file created from replica_col_flat.ext - technology: sky130A
+
+.subckt replica_col_flat RBL RBLB RWL GND VDD
+X0 GND.t14 sram6t_d_11.QB sram6t_d_11.Q GND.t15 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X1 sram6t_d_8.Q sram6t_d_8.QB VDD.t9 VDD.t10 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X2 VDD.t36 sram6t_r_9.Q GND.t36 GND.t39 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X3 sram6t_d_20.QB GND.t63 RBLB GND.t67 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X4 GND.t21 sram6t_r_4.Q VDD.t21 GND.t147 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X5 GND.t5 sram6t_d_13.QB sram6t_d_13.Q GND.t24 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X6 GND.t21 sram6t_r_0.Q VDD.t21 GND.t113 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X7 sram6t_d_13.Q GND.t79 RBL GND.t83 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X8 sram6t_d_12.Q sram6t_d_12.QB VDD.t14 VDD.t16 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X9 GND.t5 sram6t_d_15.QB sram6t_d_15.Q GND.t120 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X10 sram6t_d_3.QB sram6t_d_3.Q GND.t117 GND.t121 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X11 sram6t_d_15.Q GND.t70 RBL GND.t78 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X12 sram6t_d_14.Q sram6t_d_14.QB VDD.t5 VDD.t4 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X13 sram6t_d_5.QB sram6t_d_5.Q GND.t12 GND.t126 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X14 GND.t18 sram6t_d_19.QB sram6t_d_19.Q GND.t144 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X15 VDD.t36 sram6t_r_6.Q VDD.t36 VDD.t35 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0 ps=0 w=0.42 l=0.15
+X16 sram6t_d_0.QB GND.t106 RBLB GND.t112 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X17 sram6t_d_19.Q GND.t63 RBL GND.t69 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X18 sram6t_d_1.QB sram6t_d_1.Q GND.t117 GND.t116 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X19 sram6t_d_18.Q sram6t_d_18.QB VDD.t18 VDD.t30 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X20 VDD.t21 RWL RBLB GND.t52 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X21 sram6t_d_21.Q GND.t63 RBL GND.t65 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X22 GND.t34 VDD.t36 sram6t_r_7.Q GND.t138 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X23 sram6t_d_17.Q GND.t70 RBL GND.t74 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X24 sram6t_d_11.QB sram6t_d_11.Q GND.t7 GND.t31 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X25 sram6t_r_6.Q VDD.t36 VDD.t61 VDD.t64 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X26 sram6t_d_7.QB sram6t_d_7.Q GND.t12 GND.t11 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X27 GND.t132 VDD.t21 sram6t_r_3.Q GND.t131 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X28 GND.t34 VDD.t36 sram6t_r_9.Q GND.t130 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X29 sram6t_r_3.Q RWL RBL GND.t54 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X30 sram6t_r_9.Q RWL RBL GND.t42 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X31 sram6t_r_8.Q VDD.t36 VDD.t34 VDD.t68 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X32 GND.t26 sram6t_d_1.QB sram6t_d_1.Q GND.t119 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X33 sram6t_d_10.QB GND.t88 RBLB GND.t90 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X34 GND.t7 sram6t_d_8.Q sram6t_d_8.QB GND.t61 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X35 sram6t_r_5.Q RWL RBL GND.t50 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X36 GND.t26 sram6t_d_3.QB sram6t_d_3.Q GND.t150 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X37 sram6t_d_6.QB GND.t97 RBLB GND.t99 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X38 sram6t_d_3.Q GND.t97 RBL GND.t105 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X39 sram6t_r_1.Q RWL RBL GND.t58 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X40 VDD.t21 sram6t_r_3.Q VDD.t21 VDD.t20 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0 ps=0 w=0.42 l=0.15
+X41 sram6t_d_2.Q sram6t_d_2.QB VDD.t26 VDD.t25 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X42 GND.t9 sram6t_d_5.QB sram6t_d_5.Q GND.t62 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X43 VDD.t81 sram6t_d_21.QB sram6t_d_21.Q VDD.t80 sky130_fd_pr__pfet_01v8 ad=0.1218 pd=1.42 as=0.1197 ps=1.41 w=0.42 l=0.15
+X44 GND.t3 sram6t_d_12.Q sram6t_d_12.QB GND.t2 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X45 sram6t_d_8.QB GND.t88 RBLB GND.t94 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X46 RBLB RWL VDD.t21 GND.t57 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X47 sram6t_d_5.Q GND.t97 RBL GND.t101 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X48 VDD.t21 sram6t_r_5.Q VDD.t21 VDD.t58 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0 ps=0 w=0.42 l=0.15
+X49 sram6t_d_4.Q sram6t_d_4.QB VDD.t26 VDD.t84 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X50 VDD.t18 sram6t_d_17.QB sram6t_d_17.Q VDD.t87 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X51 sram6t_d_1.Q GND.t106 RBL GND.t110 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X52 GND.t3 sram6t_d_14.Q sram6t_d_14.QB GND.t37 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X53 VDD.t21 sram6t_r_1.Q VDD.t21 VDD.t45 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0 ps=0 w=0.42 l=0.15
+X54 sram6t_d_12.QB GND.t79 RBLB GND.t85 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X55 sram6t_d_14.QB GND.t79 RBLB GND.t81 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X56 sram6t_d_11.Q GND.t79 RBL GND.t87 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X57 sram6t_r_4.Q VDD.t21 VDD.t61 VDD.t70 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X58 GND.t1 sram6t_d_18.Q sram6t_d_18.QB GND.t19 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X59 sram6t_d_7.Q GND.t88 RBL GND.t96 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X60 GND.t28 sram6t_d_20.Q sram6t_d_20.QB GND.t27 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X61 VDD.t36 sram6t_r_7.Q GND.t36 GND.t148 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X62 sram6t_d_18.QB GND.t70 RBLB GND.t72 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X63 GND.t1 sram6t_d_16.Q sram6t_d_16.QB GND.t23 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X64 RBL GND.t88 sram6t_d_8.Q GND.t93 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X65 sram6t_r_0.Q VDD.t21 GND.t134 GND.t140 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.29 ps=2.58 w=1 l=0.15
+X66 GND.t36 sram6t_r_8.Q VDD.t36 GND.t129 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X67 VDD.t36 RWL RBLB GND.t48 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X68 RBL GND.t79 sram6t_d_12.Q GND.t84 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X69 sram6t_d_9.QB sram6t_d_9.Q VDD.t7 VDD.t48 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X70 VDD.t36 RWL RBLB GND.t44 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X71 GND.t117 sram6t_d_2.Q sram6t_d_2.QB GND.t124 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X72 RBL GND.t79 sram6t_d_14.Q GND.t80 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X73 VDD.t63 VDD.t21 sram6t_r_1.Q VDD.t78 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X74 VDD.t9 sram6t_d_7.QB sram6t_d_7.Q VDD.t32 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X75 sram6t_d_13.QB sram6t_d_13.Q VDD.t3 VDD.t40 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X76 GND.t12 sram6t_d_4.Q sram6t_d_4.QB GND.t145 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X77 sram6t_d_16.Q sram6t_d_16.QB GND.t5 GND.t125 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X78 VDD.t14 sram6t_d_9.QB sram6t_d_9.Q VDD.t44 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X79 GND.t132 VDD.t21 sram6t_r_5.Q GND.t139 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X80 GND.t117 sram6t_d_0.Q sram6t_d_0.QB GND.t127 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X81 sram6t_d_2.QB GND.t106 RBLB GND.t108 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X82 RBLB GND.t63 sram6t_d_21.QB GND.t64 sky130_fd_pr__nfet_01v8 ad=0.145 pd=1.58 as=0.14375 ps=1.325 w=0.5 l=0.15
+X83 RBL GND.t70 sram6t_d_18.Q GND.t71 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X84 sram6t_d_15.QB sram6t_d_15.Q VDD.t3 VDD.t53 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X85 VDD.t14 sram6t_d_11.QB sram6t_d_11.Q VDD.t15 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X86 sram6t_d_4.QB GND.t97 RBLB GND.t103 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X87 RBL GND.t63 sram6t_d_20.Q GND.t66 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X88 RBLB GND.t70 sram6t_d_17.QB GND.t73 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X89 sram6t_d_20.Q sram6t_d_20.QB GND.t18 GND.t17 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X90 VDD.t5 sram6t_d_13.QB sram6t_d_13.Q VDD.t24 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X91 sram6t_r_7.Q RWL RBL GND.t46 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X92 RBL GND.t70 sram6t_d_16.Q GND.t75 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X93 GND.t7 sram6t_d_10.Q sram6t_d_10.QB GND.t6 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X94 sram6t_r_0.Q VDD.t21 VDD.t63 VDD.t76 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.1218 ps=1.42 w=0.42 l=0.15
+X95 sram6t_d_19.QB sram6t_d_19.Q VDD.t1 VDD.t52 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X96 VDD.t5 sram6t_d_15.QB sram6t_d_15.Q VDD.t50 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X97 GND.t12 sram6t_d_6.Q sram6t_d_6.QB GND.t38 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X98 sram6t_d_21.QB sram6t_d_21.Q VDD.t28 VDD.t29 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X99 RBL RWL sram6t_r_2.Q GND.t55 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X100 RBL RWL sram6t_r_8.Q GND.t43 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X101 RBLB RWL VDD.t21 GND.t53 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X102 sram6t_d_17.QB sram6t_d_17.Q VDD.t1 VDD.t0 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X103 VDD.t18 sram6t_d_19.QB sram6t_d_19.Q VDD.t82 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X104 RBL RWL sram6t_r_4.Q GND.t51 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X105 sram6t_d_0.Q sram6t_d_0.QB GND.t34 GND.t33 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X106 RBL RWL sram6t_r_0.Q GND.t59 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X107 VDD.t36 sram6t_r_9.Q VDD.t36 VDD.t39 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0 ps=0 w=0.42 l=0.15
+X108 RBL GND.t106 sram6t_d_2.Q GND.t107 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X109 VDD.t21 sram6t_r_2.Q VDD.t21 VDD.t22 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0 ps=0 w=0.42 l=0.15
+X110 RBL GND.t97 sram6t_d_4.Q GND.t102 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X111 VDD.t21 sram6t_r_4.Q VDD.t21 VDD.t85 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0 ps=0 w=0.42 l=0.15
+X112 VDD.t34 VDD.t36 sram6t_r_7.Q VDD.t72 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X113 sram6t_r_2.Q VDD.t21 GND.t134 GND.t133 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X114 RBL GND.t106 sram6t_d_0.Q GND.t111 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X115 sram6t_d_3.QB sram6t_d_3.Q VDD.t47 VDD.t51 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X116 VDD.t21 sram6t_r_0.Q VDD.t21 VDD.t43 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0 ps=0 w=0.42 l=0.15
+X117 VDD.t34 VDD.t36 sram6t_r_9.Q VDD.t66 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X118 sram6t_d_5.QB sram6t_d_5.Q VDD.t12 VDD.t56 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X119 VDD.t26 sram6t_d_1.QB sram6t_d_1.Q VDD.t49 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X120 RBLB GND.t88 sram6t_d_7.QB GND.t95 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X121 sram6t_d_1.QB sram6t_d_1.Q VDD.t47 VDD.t46 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X122 RBL GND.t88 sram6t_d_10.Q GND.t89 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X123 sram6t_d_10.Q sram6t_d_10.QB GND.t14 GND.t13 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X124 VDD.t26 sram6t_d_3.QB sram6t_d_3.Q VDD.t88 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X125 RBL GND.t97 sram6t_d_6.Q GND.t98 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X126 RBLB GND.t88 sram6t_d_9.QB GND.t91 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X127 sram6t_d_6.Q sram6t_d_6.QB GND.t9 GND.t8 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X128 GND.t36 sram6t_r_6.Q VDD.t36 GND.t35 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X129 VDD.t9 sram6t_d_5.QB sram6t_d_5.Q VDD.t42 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X130 RBLB GND.t79 sram6t_d_11.QB GND.t86 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X131 sram6t_d_11.QB sram6t_d_11.Q VDD.t7 VDD.t31 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X132 sram6t_d_8.Q sram6t_d_8.QB GND.t9 GND.t10 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X133 RBLB GND.t79 sram6t_d_13.QB GND.t82 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X134 sram6t_d_7.QB sram6t_d_7.Q VDD.t12 VDD.t11 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0.0735 ps=0.77 w=0.42 l=0.15
+X135 VDD.t61 VDD.t21 sram6t_r_3.Q VDD.t60 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X136 RBLB GND.t70 sram6t_d_15.QB GND.t77 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X137 sram6t_d_12.Q sram6t_d_12.QB GND.t14 GND.t16 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X138 VDD.t7 sram6t_d_8.Q sram6t_d_8.QB VDD.t41 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X139 sram6t_d_14.Q sram6t_d_14.QB GND.t5 GND.t4 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X140 RBLB GND.t63 sram6t_d_19.QB GND.t68 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X141 VDD.t21 sram6t_r_3.Q GND.t21 GND.t20 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X142 VDD.t3 sram6t_d_12.Q sram6t_d_12.QB VDD.t2 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X143 sram6t_d_18.Q sram6t_d_18.QB GND.t18 GND.t30 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X144 VDD.t21 sram6t_r_5.Q GND.t21 GND.t128 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X145 VDD.t3 sram6t_d_14.Q sram6t_d_14.QB VDD.t37 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X146 RBLB RWL VDD.t36 GND.t45 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X147 VDD.t21 sram6t_r_1.Q GND.t21 GND.t115 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X148 sram6t_r_6.Q VDD.t36 GND.t132 GND.t135 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X149 RBL RWL sram6t_r_6.Q GND.t47 sky130_fd_pr__nfet_01v8 ad=0.0875 pd=0.85 as=0.14375 ps=1.325 w=0.5 l=0.15
+X150 RBLB RWL VDD.t36 GND.t41 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X151 VDD.t1 sram6t_d_18.Q sram6t_d_18.QB VDD.t19 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X152 RBLB GND.t106 sram6t_d_1.QB GND.t109 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X153 sram6t_r_8.Q VDD.t36 GND.t34 GND.t136 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X154 VDD.t28 sram6t_d_20.Q sram6t_d_20.QB VDD.t27 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X155 VDD.t36 sram6t_r_7.Q VDD.t36 VDD.t86 sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.5 as=0 ps=0 w=0.42 l=0.15
+X156 RBLB GND.t97 sram6t_d_3.QB GND.t104 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X157 VDD.t1 sram6t_d_16.Q sram6t_d_16.QB VDD.t23 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X158 sram6t_r_4.Q VDD.t21 GND.t132 GND.t137 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X159 sram6t_d_16.Q sram6t_d_16.QB VDD.t5 VDD.t55 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X160 VDD.t61 VDD.t21 sram6t_r_5.Q VDD.t74 sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1197 ps=1.41 w=0.42 l=0.15
+X161 RBLB GND.t97 sram6t_d_5.QB GND.t100 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X162 VDD.t36 sram6t_r_8.Q VDD.t36 VDD.t59 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0 ps=0 w=0.42 l=0.15
+X163 sram6t_d_2.Q sram6t_d_2.QB GND.t26 GND.t25 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X164 GND.t143 sram6t_d_21.QB sram6t_d_21.Q GND.t142 sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.14375 ps=1.325 w=1 l=0.15
+X165 sram6t_d_4.Q sram6t_d_4.QB GND.t26 GND.t146 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.14 ps=1.28 w=1 l=0.15
+X166 sram6t_d_20.Q sram6t_d_20.QB VDD.t18 VDD.t17 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X167 GND.t18 sram6t_d_17.QB sram6t_d_17.Q GND.t149 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X168 VDD.t47 sram6t_d_2.Q sram6t_d_2.QB VDD.t54 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X169 VDD.t21 RWL RBLB GND.t56 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X170 sram6t_d_9.QB sram6t_d_9.Q GND.t7 GND.t118 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X171 VDD.t12 sram6t_d_4.Q sram6t_d_4.QB VDD.t83 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X172 VDD.t47 sram6t_d_0.Q sram6t_d_0.QB VDD.t57 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X173 GND.t134 VDD.t21 sram6t_r_1.Q GND.t141 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X174 sram6t_d_0.Q sram6t_d_0.QB VDD.t34 VDD.t33 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X175 sram6t_d_13.QB sram6t_d_13.Q GND.t3 GND.t40 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X176 VDD.t7 sram6t_d_10.Q sram6t_d_10.QB VDD.t6 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X177 VDD.t21 RWL RBLB GND.t60 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.145 ps=1.58 w=0.5 l=0.15
+X178 sram6t_d_15.QB sram6t_d_15.Q GND.t3 GND.t123 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X179 VDD.t12 sram6t_d_6.Q sram6t_d_6.QB VDD.t38 sky130_fd_pr__pfet_01v8 ad=0.0735 pd=0.77 as=0.1386 ps=1.5 w=0.42 l=0.15
+X180 sram6t_d_19.QB sram6t_d_19.Q GND.t1 GND.t122 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X181 sram6t_d_10.Q sram6t_d_10.QB VDD.t14 VDD.t13 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X182 GND.t9 sram6t_d_7.QB sram6t_d_7.Q GND.t32 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X183 sram6t_d_21.QB sram6t_d_21.Q GND.t28 GND.t29 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X184 sram6t_d_16.QB GND.t70 RBLB GND.t76 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.07 ps=0.78 w=0.5 l=0.15
+X185 sram6t_d_6.Q sram6t_d_6.QB VDD.t9 VDD.t8 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+X186 sram6t_d_17.QB sram6t_d_17.Q GND.t1 GND.t0 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.175 ps=1.35 w=1 l=0.15
+X187 GND.t14 sram6t_d_9.QB sram6t_d_9.Q GND.t114 sky130_fd_pr__nfet_01v8 ad=0.14 pd=1.28 as=0.14375 ps=1.325 w=1 l=0.15
+X188 GND.t21 sram6t_r_2.Q VDD.t21 GND.t22 sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.35 as=0.14375 ps=1.325 w=1 l=0.15
+X189 RBLB RWL VDD.t21 GND.t49 sky130_fd_pr__nfet_01v8 ad=0.07 pd=0.78 as=0.14375 ps=1.325 w=0.5 l=0.15
+X190 sram6t_d_9.Q GND.t88 RBL GND.t92 sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.0875 ps=0.85 w=0.5 l=0.15
+X191 sram6t_r_2.Q VDD.t21 VDD.t63 VDD.t62 sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.0588 ps=0.7 w=0.42 l=0.15
+R0 VDD.n1 VDD.t80 862.587
+R1 VDD.t76 VDD.n0 862.587
+R2 VDD.t45 VDD.t43 202.129
+R3 VDD.t20 VDD.t22 202.129
+R4 VDD.t58 VDD.t85 202.129
+R5 VDD.t86 VDD.t35 202.129
+R6 VDD.t39 VDD.t59 202.129
+R7 VDD.t46 VDD.t57 202.129
+R8 VDD.t51 VDD.t54 202.129
+R9 VDD.t56 VDD.t83 202.129
+R10 VDD.t11 VDD.t38 202.129
+R11 VDD.t48 VDD.t41 202.129
+R12 VDD.t31 VDD.t6 202.129
+R13 VDD.t40 VDD.t2 202.129
+R14 VDD.t53 VDD.t37 202.129
+R15 VDD.t0 VDD.t23 202.129
+R16 VDD.t52 VDD.t19 202.129
+R17 VDD.t29 VDD.t27 202.129
+R18 VDD.t43 VDD.t76 192.022
+R19 VDD.t78 VDD.t45 192.022
+R20 VDD.t22 VDD.t62 192.022
+R21 VDD.t60 VDD.t20 192.022
+R22 VDD.t85 VDD.t70 192.022
+R23 VDD.t74 VDD.t58 192.022
+R24 VDD.t35 VDD.t64 192.022
+R25 VDD.t72 VDD.t86 192.022
+R26 VDD.t59 VDD.t68 192.022
+R27 VDD.t66 VDD.t39 192.022
+R28 VDD.t57 VDD.t33 192.022
+R29 VDD.t49 VDD.t46 192.022
+R30 VDD.t54 VDD.t25 192.022
+R31 VDD.t88 VDD.t51 192.022
+R32 VDD.t83 VDD.t84 192.022
+R33 VDD.t42 VDD.t56 192.022
+R34 VDD.t38 VDD.t8 192.022
+R35 VDD.t32 VDD.t11 192.022
+R36 VDD.t41 VDD.t10 192.022
+R37 VDD.t44 VDD.t48 192.022
+R38 VDD.t6 VDD.t13 192.022
+R39 VDD.t15 VDD.t31 192.022
+R40 VDD.t2 VDD.t16 192.022
+R41 VDD.t24 VDD.t40 192.022
+R42 VDD.t37 VDD.t4 192.022
+R43 VDD.t50 VDD.t53 192.022
+R44 VDD.t23 VDD.t55 192.022
+R45 VDD.t87 VDD.t0 192.022
+R46 VDD.t19 VDD.t30 192.022
+R47 VDD.t82 VDD.t52 192.022
+R48 VDD.t27 VDD.t17 192.022
+R49 VDD.t80 VDD.t29 192.022
+R50 VDD.t62 VDD.t78 173.831
+R51 VDD.t70 VDD.t60 173.831
+R52 VDD.t64 VDD.t74 173.831
+R53 VDD.t68 VDD.t72 173.831
+R54 VDD.t33 VDD.t66 173.831
+R55 VDD.t25 VDD.t49 173.831
+R56 VDD.t84 VDD.t88 173.831
+R57 VDD.t8 VDD.t42 173.831
+R58 VDD.t10 VDD.t32 173.831
+R59 VDD.t13 VDD.t44 173.831
+R60 VDD.t16 VDD.t15 173.831
+R61 VDD.t4 VDD.t24 173.831
+R62 VDD.t55 VDD.t50 173.831
+R63 VDD.t30 VDD.t87 173.831
+R64 VDD.t17 VDD.t82 173.831
+R65 VDD.t21 VDD.n0 5.79395
+R66 VDD.n1 VDD.t28 5.79395
+R67 VDD.t81 VDD.n1 5.40228
+R68 VDD.n0 VDD.t63 5.10467
+R69 VDD.t36 VDD.t21 2.3505
+R70 VDD.t63 VDD.t61 1.56717
+R71 VDD.t61 VDD.t34 1.56717
+R72 VDD.t34 VDD.t26 1.56717
+R73 VDD.t26 VDD.t9 1.56717
+R74 VDD.t9 VDD.t14 1.56717
+R75 VDD.t14 VDD.t5 1.56717
+R76 VDD.t5 VDD.t18 1.56717
+R77 VDD.t18 VDD.t81 1.56717
+R78 VDD.t28 VDD.t1 1.56717
+R79 VDD.t1 VDD.t3 1.56717
+R80 VDD.t3 VDD.t7 1.56717
+R81 VDD.t7 VDD.t12 1.56717
+R82 VDD.t12 VDD.t47 1.56717
+R83 VDD.t47 VDD.t36 1.56717
+R84 VDD VDD.n0 1.32842
+R85 GND.t60 GND.n0 3001.62
+R86 GND.n1 GND.t64 3001.62
+R87 GND GND.t140 3001.62
+R88 GND.n2 GND.t142 3001.62
+R89 GND.t115 GND.t113 944.207
+R90 GND.t20 GND.t22 944.207
+R91 GND.t128 GND.t147 944.207
+R92 GND.t148 GND.t35 944.207
+R93 GND.t39 GND.t129 944.207
+R94 GND.t116 GND.t127 944.207
+R95 GND.t121 GND.t124 944.207
+R96 GND.t126 GND.t145 944.207
+R97 GND.t11 GND.t38 944.207
+R98 GND.t118 GND.t61 944.207
+R99 GND.t31 GND.t6 944.207
+R100 GND.t40 GND.t2 944.207
+R101 GND.t123 GND.t37 944.207
+R102 GND.t0 GND.t23 944.207
+R103 GND.t122 GND.t19 944.207
+R104 GND.t29 GND.t27 944.207
+R105 GND.t58 GND.t59 944.207
+R106 GND.t54 GND.t55 944.207
+R107 GND.t50 GND.t51 944.207
+R108 GND.t46 GND.t47 944.207
+R109 GND.t42 GND.t43 944.207
+R110 GND.t110 GND.t111 944.207
+R111 GND.t105 GND.t107 944.207
+R112 GND.t101 GND.t102 944.207
+R113 GND.t96 GND.t98 944.207
+R114 GND.t92 GND.t93 944.207
+R115 GND.t87 GND.t89 944.207
+R116 GND.t83 GND.t84 944.207
+R117 GND.t78 GND.t80 944.207
+R118 GND.t74 GND.t75 944.207
+R119 GND.t69 GND.t71 944.207
+R120 GND.t65 GND.t66 944.207
+R121 GND.t113 GND.t60 896.996
+R122 GND.t57 GND.t115 896.996
+R123 GND.t22 GND.t56 896.996
+R124 GND.t53 GND.t20 896.996
+R125 GND.t147 GND.t52 896.996
+R126 GND.t49 GND.t128 896.996
+R127 GND.t35 GND.t48 896.996
+R128 GND.t45 GND.t148 896.996
+R129 GND.t129 GND.t44 896.996
+R130 GND.t41 GND.t39 896.996
+R131 GND.t127 GND.t112 896.996
+R132 GND.t109 GND.t116 896.996
+R133 GND.t124 GND.t108 896.996
+R134 GND.t104 GND.t121 896.996
+R135 GND.t145 GND.t103 896.996
+R136 GND.t100 GND.t126 896.996
+R137 GND.t38 GND.t99 896.996
+R138 GND.t95 GND.t11 896.996
+R139 GND.t61 GND.t94 896.996
+R140 GND.t91 GND.t118 896.996
+R141 GND.t6 GND.t90 896.996
+R142 GND.t86 GND.t31 896.996
+R143 GND.t2 GND.t85 896.996
+R144 GND.t82 GND.t40 896.996
+R145 GND.t37 GND.t81 896.996
+R146 GND.t77 GND.t123 896.996
+R147 GND.t23 GND.t76 896.996
+R148 GND.t73 GND.t0 896.996
+R149 GND.t19 GND.t72 896.996
+R150 GND.t68 GND.t122 896.996
+R151 GND.t27 GND.t67 896.996
+R152 GND.t64 GND.t29 896.996
+R153 GND.t59 GND.t140 896.996
+R154 GND.t141 GND.t58 896.996
+R155 GND.t55 GND.t133 896.996
+R156 GND.t131 GND.t54 896.996
+R157 GND.t51 GND.t137 896.996
+R158 GND.t139 GND.t50 896.996
+R159 GND.t47 GND.t135 896.996
+R160 GND.t138 GND.t46 896.996
+R161 GND.t43 GND.t136 896.996
+R162 GND.t130 GND.t42 896.996
+R163 GND.t111 GND.t33 896.996
+R164 GND.t119 GND.t110 896.996
+R165 GND.t107 GND.t25 896.996
+R166 GND.t150 GND.t105 896.996
+R167 GND.t102 GND.t146 896.996
+R168 GND.t62 GND.t101 896.996
+R169 GND.t98 GND.t8 896.996
+R170 GND.t32 GND.t96 896.996
+R171 GND.t93 GND.t10 896.996
+R172 GND.t114 GND.t92 896.996
+R173 GND.t89 GND.t13 896.996
+R174 GND.t15 GND.t87 896.996
+R175 GND.t84 GND.t16 896.996
+R176 GND.t24 GND.t83 896.996
+R177 GND.t80 GND.t4 896.996
+R178 GND.t120 GND.t78 896.996
+R179 GND.t75 GND.t125 896.996
+R180 GND.t149 GND.t74 896.996
+R181 GND.t71 GND.t30 896.996
+R182 GND.t144 GND.t69 896.996
+R183 GND.t66 GND.t17 896.996
+R184 GND.t142 GND.t65 896.996
+R185 GND.t56 GND.t57 812.018
+R186 GND.t52 GND.t53 812.018
+R187 GND.t48 GND.t49 812.018
+R188 GND.t44 GND.t45 812.018
+R189 GND.t112 GND.t41 812.018
+R190 GND.t108 GND.t109 812.018
+R191 GND.t103 GND.t104 812.018
+R192 GND.t99 GND.t100 812.018
+R193 GND.t94 GND.t95 812.018
+R194 GND.t90 GND.t91 812.018
+R195 GND.t85 GND.t86 812.018
+R196 GND.t81 GND.t82 812.018
+R197 GND.t76 GND.t77 812.018
+R198 GND.t72 GND.t73 812.018
+R199 GND.t67 GND.t68 812.018
+R200 GND.t133 GND.t141 812.018
+R201 GND.t137 GND.t131 812.018
+R202 GND.t135 GND.t139 812.018
+R203 GND.t136 GND.t138 812.018
+R204 GND.t33 GND.t130 812.018
+R205 GND.t25 GND.t119 812.018
+R206 GND.t146 GND.t150 812.018
+R207 GND.t8 GND.t62 812.018
+R208 GND.t10 GND.t32 812.018
+R209 GND.t13 GND.t114 812.018
+R210 GND.t16 GND.t15 812.018
+R211 GND.t4 GND.t24 812.018
+R212 GND.t125 GND.t120 812.018
+R213 GND.t30 GND.t149 812.018
+R214 GND.t17 GND.t144 812.018
+R215 GND.t106 GND.n0 6.87058
+R216 GND.t21 GND.n0 5.20467
+R217 GND.n1 GND.t28 5.20467
+R218 GND GND.t134 4.813
+R219 GND.t143 GND.n2 4.813
+R220 GND.t36 GND.t21 2.3505
+R221 GND.t134 GND.t132 1.56717
+R222 GND.t132 GND.t34 1.56717
+R223 GND.t34 GND.t26 1.56717
+R224 GND.t26 GND.t9 1.56717
+R225 GND.t9 GND.t14 1.56717
+R226 GND.t14 GND.t5 1.56717
+R227 GND.t5 GND.t18 1.56717
+R228 GND.t18 GND.t143 1.56717
+R229 GND.t28 GND.t1 1.56717
+R230 GND.t1 GND.t3 1.56717
+R231 GND.t3 GND.t7 1.56717
+R232 GND.t7 GND.t12 1.56717
+R233 GND.t12 GND.t117 1.56717
+R234 GND.t117 GND.t36 1.56717
+R235 GND.n1 GND.t63 1.47058
+R236 GND.n2 GND.n1 1.28838
+R237 GND GND.n0 1.28838
+R238 GND.t63 GND.t70 1.188
+R239 GND.t70 GND.t79 1.188
+R240 GND.t79 GND.t88 1.188
+R241 GND.t88 GND.t97 1.188
+R242 GND.t97 GND.t106 1.188
+C0 sram6t_d_7.Q VDD 0.16477f
+C1 sram6t_d_13.QB sram6t_d_12.QB 0.05413f
+C2 sram6t_d_7.Q sram6t_d_7.QB 0.1163f
+C3 sram6t_d_8.Q VDD 0.16477f
+C4 sram6t_d_5.Q VDD 0.16477f
+C5 RBL sram6t_d_11.QB 0.00224f
+C6 sram6t_d_7.QB sram6t_d_8.Q 0.00818f
+C7 sram6t_d_13.Q RBLB 0.00227f
+C8 sram6t_d_0.Q RBLB 0.00227f
+C9 sram6t_d_10.QB sram6t_d_10.Q 0.1163f
+C10 sram6t_r_2.Q RBL 0.02656f
+C11 sram6t_r_5.Q RWL 0.12373f
+C12 sram6t_r_0.Q RBL 0.02837f
+C13 sram6t_r_4.Q sram6t_r_5.Q 0.14727f
+C14 sram6t_r_8.Q sram6t_r_7.Q 0.06212f
+C15 sram6t_d_6.Q RBLB 0.00227f
+C16 sram6t_d_17.Q sram6t_d_16.Q 0.14727f
+C17 RWL sram6t_d_16.QB 0.00413f
+C18 sram6t_d_3.QB RBLB 0.03112f
+C19 sram6t_r_6.Q VDD 0.31191f
+C20 sram6t_d_13.QB RBLB 0.03112f
+C21 sram6t_d_5.QB RBL 0.00224f
+C22 sram6t_d_0.QB RWL 0.0157f
+C23 sram6t_d_10.QB sram6t_d_9.Q 0.00818f
+C24 RBLB sram6t_d_4.QB 0.03112f
+C25 sram6t_d_13.QB sram6t_d_13.Q 0.1163f
+C26 sram6t_d_15.QB sram6t_d_16.Q 0.00818f
+C27 sram6t_d_10.QB sram6t_d_11.Q 0.00663f
+C28 RBL sram6t_d_15.Q 0.02656f
+C29 sram6t_d_5.QB sram6t_d_5.Q 0.1163f
+C30 sram6t_d_2.QB sram6t_d_1.Q 0.00818f
+C31 sram6t_d_17.Q sram6t_d_17.QB 0.1163f
+C32 sram6t_d_14.QB sram6t_d_15.QB 0.05413f
+C33 VDD sram6t_d_9.QB 0.15426f
+C34 sram6t_d_19.Q RWL 0.0022f
+C35 sram6t_d_7.Q RBL 0.02656f
+C36 sram6t_d_19.Q sram6t_d_18.Q 0.14727f
+C37 sram6t_d_1.Q RWL 0.0022f
+C38 sram6t_d_3.QB sram6t_d_4.QB 0.17327f
+C39 RBL sram6t_d_8.Q 0.02656f
+C40 sram6t_d_19.Q sram6t_d_20.Q 0.06212f
+C41 sram6t_d_17.Q VDD 0.16477f
+C42 sram6t_d_5.Q RBL 0.02656f
+C43 sram6t_r_9.Q VDD 0.30373f
+C44 VDD sram6t_r_8.Q 0.31191f
+C45 sram6t_d_7.Q sram6t_d_8.Q 0.06212f
+C46 sram6t_d_10.Q RWL 0.0022f
+C47 sram6t_r_5.Q RBLB 0.0021f
+C48 sram6t_d_19.Q sram6t_d_19.QB 0.1163f
+C49 RBLB sram6t_d_16.QB 0.03112f
+C50 sram6t_d_12.Q RWL 0.0022f
+C51 sram6t_d_21.QB sram6t_d_20.QB 0.05413f
+C52 sram6t_d_8.QB RWL 0.00413f
+C53 RBL sram6t_r_6.Q 0.02656f
+C54 sram6t_d_15.QB VDD 0.15426f
+C55 sram6t_d_2.QB sram6t_d_1.QB 0.17327f
+C56 sram6t_d_0.QB RBLB 0.03112f
+C57 sram6t_d_18.QB sram6t_d_17.QB 0.17327f
+C58 sram6t_d_21.Q sram6t_d_21.QB 0.1163f
+C59 RWL sram6t_d_9.Q 0.0022f
+C60 RWL sram6t_d_20.QB 0.00413f
+C61 sram6t_d_0.Q sram6t_d_0.QB 0.1163f
+C62 sram6t_d_1.QB RWL 0.00413f
+C63 sram6t_d_11.Q RWL 0.0022f
+C64 RBL sram6t_d_9.QB 0.00224f
+C65 sram6t_d_20.Q sram6t_d_20.QB 0.1163f
+C66 VDD sram6t_d_18.QB 0.15426f
+C67 sram6t_d_10.QB VDD 0.15426f
+C68 sram6t_d_21.Q RWL 0.0022f
+C69 sram6t_d_12.Q sram6t_d_12.QB 0.1163f
+C70 sram6t_d_19.Q RBLB 0.00227f
+C71 RWL sram6t_r_7.Q 0.12373f
+C72 sram6t_d_21.Q sram6t_d_20.Q 0.14727f
+C73 sram6t_d_1.Q RBLB 0.00227f
+C74 sram6t_d_20.QB sram6t_d_19.QB 0.17327f
+C75 RBL sram6t_d_17.Q 0.02656f
+C76 sram6t_d_8.Q sram6t_d_9.QB 0.00663f
+C77 RWL sram6t_d_16.Q 0.0022f
+C78 sram6t_d_10.QB sram6t_d_11.QB 0.05413f
+C79 RBL sram6t_r_9.Q 0.02656f
+C80 RBL sram6t_r_8.Q 0.02656f
+C81 sram6t_d_0.Q sram6t_d_1.Q 0.14727f
+C82 sram6t_d_10.Q RBLB 0.00227f
+C83 sram6t_d_14.QB RWL 0.00413f
+C84 sram6t_d_11.Q sram6t_d_12.QB 0.00818f
+C85 sram6t_d_14.QB sram6t_d_14.Q 0.1163f
+C86 sram6t_r_3.Q VDD 0.31191f
+C87 sram6t_d_12.Q RBLB 0.00227f
+C88 sram6t_d_8.QB RBLB 0.03112f
+C89 sram6t_d_15.QB sram6t_d_15.Q 0.1163f
+C90 sram6t_d_15.QB RBL 0.00224f
+C91 RWL sram6t_d_4.Q 0.0022f
+C92 sram6t_d_12.Q sram6t_d_13.Q 0.14727f
+C93 RBLB sram6t_d_9.Q 0.00227f
+C94 sram6t_d_21.QB VDD 0.2141f
+C95 RWL sram6t_d_17.QB 0.00413f
+C96 sram6t_d_2.QB VDD 0.15426f
+C97 sram6t_d_20.QB RBLB 0.03112f
+C98 sram6t_d_18.Q sram6t_d_17.QB 0.00818f
+C99 sram6t_d_2.QB sram6t_d_3.Q 0.00663f
+C100 sram6t_d_1.QB RBLB 0.03112f
+C101 sram6t_d_11.Q RBLB 0.00227f
+C102 sram6t_r_1.Q VDD 0.31191f
+C103 sram6t_d_2.Q sram6t_d_2.QB 0.1163f
+C104 sram6t_r_3.Q sram6t_r_2.Q 0.14727f
+C105 RBL sram6t_d_18.QB 0.00224f
+C106 sram6t_d_10.QB RBL 0.00224f
+C107 sram6t_d_13.QB sram6t_d_12.Q 0.00663f
+C108 sram6t_d_21.Q RBLB 0.00227f
+C109 RWL VDD 3.21824f
+C110 sram6t_r_4.Q VDD 0.31191f
+C111 sram6t_d_14.Q VDD 0.16477f
+C112 sram6t_d_6.QB VDD 0.15426f
+C113 sram6t_d_1.QB sram6t_d_0.Q 0.00663f
+C114 RBLB sram6t_r_7.Q 0.0021f
+C115 RWL sram6t_d_3.Q 0.0022f
+C116 sram6t_d_18.Q VDD 0.16477f
+C117 sram6t_d_7.QB RWL 0.00413f
+C118 sram6t_d_2.Q RWL 0.0022f
+C119 sram6t_d_20.Q VDD 0.16477f
+C120 sram6t_d_7.QB sram6t_d_6.QB 0.05413f
+C121 sram6t_d_16.Q RBLB 0.00227f
+C122 sram6t_d_11.QB RWL 0.00413f
+C123 sram6t_r_1.Q sram6t_r_2.Q 0.06212f
+C124 sram6t_d_14.QB RBLB 0.03112f
+C125 sram6t_r_0.Q sram6t_r_1.Q 0.14727f
+C126 VDD sram6t_d_19.QB 0.15426f
+C127 sram6t_r_3.Q RBL 0.02656f
+C128 sram6t_r_2.Q RWL 0.12373f
+C129 sram6t_r_0.Q RWL 0.12114f
+C130 sram6t_d_12.QB VDD 0.15426f
+C131 sram6t_d_14.QB sram6t_d_13.Q 0.00818f
+C132 sram6t_d_4.Q RBLB 0.00227f
+C133 sram6t_d_0.QB sram6t_d_1.Q 0.00663f
+C134 RBL sram6t_d_21.QB 0.00224f
+C135 sram6t_d_5.QB RWL 0.00413f
+C136 RBLB sram6t_d_17.QB 0.03112f
+C137 sram6t_r_9.Q sram6t_r_8.Q 0.14727f
+C138 sram6t_d_5.QB sram6t_d_6.QB 0.17327f
+C139 sram6t_d_2.QB RBL 0.00224f
+C140 sram6t_d_11.QB sram6t_d_12.QB 0.17327f
+C141 sram6t_r_1.Q RBL 0.02656f
+C142 sram6t_d_14.QB sram6t_d_13.QB 0.17327f
+C143 sram6t_d_15.Q RWL 0.0022f
+C144 RBL RWL 1.26228f
+C145 sram6t_d_10.QB sram6t_d_9.QB 0.17327f
+C146 sram6t_d_15.Q sram6t_d_14.Q 0.14727f
+C147 VDD RBLB 0.62119f
+C148 sram6t_d_3.QB sram6t_d_4.Q 0.00818f
+C149 sram6t_r_4.Q RBL 0.02656f
+C150 RBL sram6t_d_14.Q 0.02656f
+C151 sram6t_d_6.QB RBL 0.00224f
+C152 RBL sram6t_d_18.Q 0.02656f
+C153 sram6t_d_3.Q RBLB 0.00227f
+C154 sram6t_d_7.QB RBLB 0.03112f
+C155 RBL sram6t_d_20.Q 0.02656f
+C156 sram6t_d_2.Q RBLB 0.00227f
+C157 sram6t_d_7.Q RWL 0.0022f
+C158 sram6t_d_13.Q VDD 0.16477f
+C159 sram6t_d_17.Q sram6t_d_18.QB 0.00818f
+C160 sram6t_d_7.Q sram6t_d_6.QB 0.00663f
+C161 sram6t_d_0.Q VDD 0.17295f
+C162 sram6t_d_8.Q RWL 0.0022f
+C163 sram6t_d_4.Q sram6t_d_4.QB 0.1163f
+C164 sram6t_d_5.Q RWL 0.0022f
+C165 sram6t_d_11.QB RBLB 0.03112f
+C166 sram6t_d_6.Q VDD 0.16477f
+C167 sram6t_d_6.QB sram6t_d_5.Q 0.00818f
+C168 RBL sram6t_d_19.QB 0.00224f
+C169 sram6t_d_1.QB sram6t_d_0.QB 0.05413f
+C170 sram6t_d_3.QB VDD 0.15426f
+C171 sram6t_d_7.QB sram6t_d_6.Q 0.00663f
+C172 sram6t_d_3.QB sram6t_d_3.Q 0.1163f
+C173 sram6t_r_2.Q RBLB 0.0021f
+C174 sram6t_d_13.QB VDD 0.15426f
+C175 sram6t_r_0.Q RBLB 0.0021f
+C176 RBL sram6t_d_12.QB 0.00224f
+C177 sram6t_d_2.Q sram6t_d_3.QB 0.00663f
+C178 sram6t_d_16.Q sram6t_d_16.QB 0.1163f
+C179 sram6t_r_6.Q RWL 0.12373f
+C180 sram6t_d_5.QB RBLB 0.03112f
+C181 VDD sram6t_d_4.QB 0.15426f
+C182 sram6t_d_19.Q sram6t_d_20.QB 0.00818f
+C183 sram6t_d_3.Q sram6t_d_4.QB 0.00818f
+C184 sram6t_d_1.QB sram6t_d_1.Q 0.1163f
+C185 sram6t_d_15.Q RBLB 0.00227f
+C186 sram6t_d_10.Q sram6t_d_9.Q 0.06212f
+C187 sram6t_d_5.QB sram6t_d_6.Q 0.00818f
+C188 RWL sram6t_d_9.QB 0.00413f
+C189 sram6t_d_16.QB sram6t_d_17.QB 0.05413f
+C190 sram6t_d_8.QB sram6t_d_9.Q 0.00663f
+C191 sram6t_d_11.Q sram6t_d_10.Q 0.14727f
+C192 sram6t_d_7.Q RBLB 0.00227f
+C193 RBL sram6t_d_13.Q 0.02656f
+C194 RBL sram6t_d_0.Q 0.02656f
+C195 sram6t_d_11.Q sram6t_d_12.Q 0.06212f
+C196 sram6t_d_8.Q RBLB 0.00227f
+C197 sram6t_d_17.Q RWL 0.0022f
+C198 sram6t_d_5.Q RBLB 0.00227f
+C199 sram6t_r_5.Q VDD 0.31191f
+C200 sram6t_d_6.Q RBL 0.02656f
+C201 sram6t_d_5.QB sram6t_d_4.QB 0.05413f
+C202 RBL sram6t_d_3.QB 0.00224f
+C203 sram6t_d_17.Q sram6t_d_18.Q 0.06212f
+C204 VDD sram6t_d_16.QB 0.15426f
+C205 sram6t_r_9.Q RWL 0.12114f
+C206 RWL sram6t_r_8.Q 0.12373f
+C207 sram6t_d_13.QB RBL 0.00224f
+C208 sram6t_d_7.Q sram6t_d_6.Q 0.14727f
+C209 sram6t_d_0.QB VDD 0.32753f
+C210 sram6t_d_6.Q sram6t_d_5.Q 0.06212f
+C211 sram6t_d_15.QB RWL 0.00413f
+C212 sram6t_r_6.Q RBLB 0.0021f
+C213 RBL sram6t_d_4.QB 0.00224f
+C214 sram6t_d_15.QB sram6t_d_14.Q 0.00663f
+C215 sram6t_d_21.Q sram6t_d_20.QB 0.00663f
+C216 sram6t_d_19.Q VDD 0.16477f
+C217 sram6t_d_5.Q sram6t_d_4.QB 0.00663f
+C218 sram6t_d_9.QB RBLB 0.03112f
+C219 RWL sram6t_d_18.QB 0.00413f
+C220 sram6t_d_1.Q VDD 0.16477f
+C221 sram6t_d_10.QB RWL 0.00413f
+C222 sram6t_d_18.Q sram6t_d_18.QB 0.1163f
+C223 sram6t_d_2.Q sram6t_d_1.Q 0.06212f
+C224 sram6t_r_5.Q RBL 0.02656f
+C225 sram6t_d_17.Q RBLB 0.00227f
+C226 sram6t_d_10.Q VDD 0.16477f
+C227 sram6t_d_15.Q sram6t_d_16.QB 0.00818f
+C228 RBL sram6t_d_16.QB 0.00224f
+C229 sram6t_d_12.Q VDD 0.16477f
+C230 sram6t_r_9.Q RBLB 0.0021f
+C231 sram6t_d_18.QB sram6t_d_19.QB 0.05413f
+C232 sram6t_r_8.Q RBLB 0.0021f
+C233 sram6t_d_8.QB VDD 0.15426f
+C234 sram6t_d_7.QB sram6t_d_8.QB 0.17327f
+C235 RBL sram6t_d_0.QB 0.00224f
+C236 sram6t_r_3.Q RWL 0.12373f
+C237 sram6t_r_3.Q sram6t_r_4.Q 0.06212f
+C238 sram6t_d_10.Q sram6t_d_11.QB 0.00663f
+C239 VDD sram6t_d_9.Q 0.16477f
+C240 sram6t_r_9.Q sram6t_d_0.Q 0.06212f
+C241 sram6t_d_15.QB RBLB 0.03112f
+C242 sram6t_d_12.Q sram6t_d_11.QB 0.00818f
+C243 VDD sram6t_d_20.QB 0.15426f
+C244 sram6t_d_1.QB VDD 0.15426f
+C245 sram6t_d_21.QB RWL 0.00413f
+C246 sram6t_d_11.Q VDD 0.16477f
+C247 sram6t_d_16.Q sram6t_d_17.QB 0.00663f
+C248 sram6t_d_2.QB RWL 0.00413f
+C249 sram6t_d_21.Q VDD 0.18141f
+C250 sram6t_d_2.Q sram6t_d_1.QB 0.00818f
+C251 RBL sram6t_d_19.Q 0.02656f
+C252 sram6t_d_20.Q sram6t_d_21.QB 0.00663f
+C253 sram6t_r_5.Q sram6t_r_6.Q 0.06212f
+C254 sram6t_r_1.Q RWL 0.12373f
+C255 VDD sram6t_r_7.Q 0.31191f
+C256 RBL sram6t_d_1.Q 0.02656f
+C257 sram6t_d_18.QB RBLB 0.03112f
+C258 sram6t_d_10.QB RBLB 0.03112f
+C259 sram6t_d_11.Q sram6t_d_11.QB 0.1163f
+C260 sram6t_r_4.Q RWL 0.12373f
+C261 sram6t_d_14.Q RWL 0.0022f
+C262 sram6t_d_6.QB RWL 0.00413f
+C263 VDD sram6t_d_16.Q 0.16477f
+C264 sram6t_d_18.Q RWL 0.0022f
+C265 sram6t_d_20.Q RWL 0.0022f
+C266 RBL sram6t_d_10.Q 0.02656f
+C267 sram6t_d_14.QB VDD 0.15426f
+C268 RBL sram6t_d_12.Q 0.02656f
+C269 sram6t_d_8.QB RBL 0.00224f
+C270 RWL sram6t_d_19.QB 0.00413f
+C271 sram6t_r_3.Q RBLB 0.0021f
+C272 VDD sram6t_d_4.Q 0.16477f
+C273 sram6t_d_18.Q sram6t_d_19.QB 0.00663f
+C274 sram6t_d_7.Q sram6t_d_8.QB 0.00818f
+C275 RBL sram6t_d_9.Q 0.02656f
+C276 sram6t_d_20.Q sram6t_d_19.QB 0.00818f
+C277 sram6t_d_3.Q sram6t_d_4.Q 0.06212f
+C278 VDD sram6t_d_17.QB 0.15426f
+C279 sram6t_d_12.QB RWL 0.00413f
+C280 sram6t_d_17.Q sram6t_d_16.QB 0.00663f
+C281 sram6t_d_8.QB sram6t_d_8.Q 0.1163f
+C282 RBL sram6t_d_20.QB 0.00224f
+C283 RBL sram6t_d_1.QB 0.00224f
+C284 sram6t_d_11.Q RBL 0.02656f
+C285 sram6t_d_21.QB RBLB 0.03114f
+C286 sram6t_d_2.QB RBLB 0.03112f
+C287 sram6t_d_8.Q sram6t_d_9.Q 0.14727f
+C288 sram6t_d_21.Q RBL 0.02837f
+C289 sram6t_r_9.Q sram6t_d_0.QB 0.00818f
+C290 sram6t_r_1.Q RBLB 0.0021f
+C291 RBL sram6t_r_7.Q 0.02656f
+C292 sram6t_d_15.QB sram6t_d_16.QB 0.17327f
+C293 sram6t_d_3.Q VDD 0.16477f
+C294 sram6t_d_7.QB VDD 0.15426f
+C295 sram6t_d_2.Q VDD 0.16477f
+C296 RWL RBLB 0.87724f
+C297 sram6t_d_15.Q sram6t_d_16.Q 0.06212f
+C298 sram6t_r_4.Q RBLB 0.0021f
+C299 sram6t_d_14.Q RBLB 0.00227f
+C300 RBL sram6t_d_16.Q 0.02656f
+C301 sram6t_d_2.Q sram6t_d_3.Q 0.14727f
+C302 sram6t_d_6.QB RBLB 0.03112f
+C303 sram6t_d_18.Q RBLB 0.00227f
+C304 sram6t_d_5.QB sram6t_d_4.Q 0.00663f
+C305 sram6t_d_20.Q RBLB 0.00227f
+C306 sram6t_d_2.QB sram6t_d_3.QB 0.05413f
+C307 sram6t_d_11.QB VDD 0.15426f
+C308 sram6t_d_14.QB sram6t_d_15.Q 0.00663f
+C309 sram6t_d_14.QB RBL 0.00224f
+C310 sram6t_d_13.Q RWL 0.0022f
+C311 sram6t_d_10.Q sram6t_d_9.QB 0.00818f
+C312 sram6t_d_0.Q RWL 0.00479f
+C313 sram6t_d_13.Q sram6t_d_14.Q 0.06212f
+C314 sram6t_r_2.Q VDD 0.31191f
+C315 sram6t_r_0.Q VDD 0.32037f
+C316 sram6t_d_6.Q RWL 0.0022f
+C317 sram6t_d_8.QB sram6t_d_9.QB 0.05413f
+C318 RBLB sram6t_d_19.QB 0.03112f
+C319 sram6t_d_3.QB RWL 0.00413f
+C320 sram6t_d_6.QB sram6t_d_6.Q 0.1163f
+C321 RBL sram6t_d_4.Q 0.02656f
+C322 sram6t_d_13.QB RWL 0.00413f
+C323 RBL sram6t_d_17.QB 0.00224f
+C324 sram6t_d_5.QB VDD 0.15426f
+C325 sram6t_d_13.QB sram6t_d_14.Q 0.00818f
+C326 sram6t_d_12.QB RBLB 0.03112f
+C327 sram6t_d_9.QB sram6t_d_9.Q 0.1163f
+C328 sram6t_r_6.Q sram6t_r_7.Q 0.14727f
+C329 RWL sram6t_d_4.QB 0.00413f
+C330 sram6t_d_13.Q sram6t_d_12.QB 0.00663f
+C331 sram6t_d_5.Q sram6t_d_4.Q 0.14727f
+C332 sram6t_d_15.Q VDD 0.16477f
+C333 RBL VDD 0.31709f
+C334 sram6t_d_19.Q sram6t_d_18.QB 0.00663f
+C335 RBL sram6t_d_3.Q 0.02656f
+C336 sram6t_d_7.QB RBL 0.00224f
+C337 sram6t_d_2.Q RBL 0.02656f
+C338 RBL GND 6.68864f
+C339 RBLB GND 11.41548f
+C340 VDD GND 21.47592f
+C341 sram6t_r_2.Q GND 0.20883f
+C342 sram6t_d_0.Q GND 0.04246f
+C343 sram6t_d_1.QB GND 0.08813f
+C344 sram6t_d_2.QB GND 0.04475f
+C345 sram6t_d_3.Q GND 0.04407f
+C346 sram6t_d_4.QB GND 0.04475f
+C347 sram6t_d_5.Q GND 0.04407f
+C348 sram6t_d_6.Q GND 0.04407f
+C349 sram6t_d_7.Q GND 0.04407f
+C350 sram6t_d_8.QB GND 0.04475f
+C351 sram6t_d_9.Q GND 0.04407f
+C352 sram6t_d_10.Q GND 0.04407f
+C353 sram6t_d_11.QB GND 0.04475f
+C354 sram6t_d_12.QB GND 0.04475f
+C355 sram6t_d_13.QB GND 0.04475f
+C356 sram6t_d_14.QB GND 0.04475f
+C357 sram6t_d_15.QB GND 0.04475f
+C358 sram6t_d_16.Q GND 0.04407f
+C359 sram6t_d_17.QB GND 0.04475f
+C360 sram6t_d_18.QB GND 0.04475f
+C361 sram6t_d_19.QB GND 0.04475f
+C362 sram6t_d_20.Q GND 0.04407f
+C363 sram6t_d_21.QB GND 0.05542f
+C364 GND.t21 GND 0.56032f
+C365 GND.t1 GND 0.38971f
+C366 GND.t28 GND 0.1766f
+C367 GND.t3 GND 0.44754f
+C368 GND.t7 GND 0.56735f
+C369 GND.t12 GND 0.54256f
+C370 GND.t117 GND 0.54126f
+C371 GND.t36 GND 0.43177f
+C372 GND.t143 GND 0.11083f
+C373 GND.t18 GND 0.47096f
+C374 GND.t5 GND 0.49712f
+C375 GND.t14 GND 0.42551f
+C376 GND.t9 GND 0.4861f
+C377 GND.t26 GND 0.53155f
+C378 GND.t34 GND 0.6822f
+C379 GND.t132 GND 2.76024f
+C380 GND.t134 GND 0.83531f
+C381 VDD.n0 GND 0.50112f
+C382 VDD.t1 GND 0.68861f
+C383 VDD.t28 GND 0.5174f
+C384 VDD.t3 GND 0.64524f
+C385 VDD.t7 GND 0.49651f
+C386 VDD.t12 GND 0.50684f
+C387 VDD.t47 GND 0.66649f
+C388 VDD.t36 GND 0.18619f
+C389 VDD.t76 GND 0.35608f
+C390 VDD.t43 GND 0.12922f
+C391 VDD.t45 GND 0.12922f
+C392 VDD.t78 GND 0.11995f
+C393 VDD.t62 GND 0.11995f
+C394 VDD.t22 GND 0.12922f
+C395 VDD.t20 GND 0.12922f
+C396 VDD.t60 GND 0.11995f
+C397 VDD.t70 GND 0.11995f
+C398 VDD.t85 GND 0.12922f
+C399 VDD.t58 GND 0.12922f
+C400 VDD.t74 GND 0.11995f
+C401 VDD.t64 GND 0.11995f
+C402 VDD.t35 GND 0.12922f
+C403 VDD.t86 GND 0.12922f
+C404 VDD.t72 GND 0.11995f
+C405 VDD.t68 GND 0.11995f
+C406 VDD.t59 GND 0.12922f
+C407 VDD.t39 GND 0.12922f
+C408 VDD.t66 GND 0.11995f
+C409 VDD.t33 GND 0.11995f
+C410 VDD.t57 GND 0.12922f
+C411 VDD.t46 GND 0.12922f
+C412 VDD.t49 GND 0.11995f
+C413 VDD.t25 GND 0.11995f
+C414 VDD.t54 GND 0.12922f
+C415 VDD.t51 GND 0.12922f
+C416 VDD.t88 GND 0.11995f
+C417 VDD.t84 GND 0.11995f
+C418 VDD.t83 GND 0.12922f
+C419 VDD.t56 GND 0.12922f
+C420 VDD.t42 GND 0.11995f
+C421 VDD.t8 GND 0.11995f
+C422 VDD.t38 GND 0.12922f
+C423 VDD.t11 GND 0.12922f
+C424 VDD.t32 GND 0.11995f
+C425 VDD.t10 GND 0.11995f
+C426 VDD.t41 GND 0.12922f
+C427 VDD.t48 GND 0.12922f
+C428 VDD.t44 GND 0.11995f
+C429 VDD.t13 GND 0.11995f
+C430 VDD.t6 GND 0.12922f
+C431 VDD.t31 GND 0.12922f
+C432 VDD.t15 GND 0.11995f
+C433 VDD.t16 GND 0.11995f
+C434 VDD.t2 GND 0.12922f
+C435 VDD.t40 GND 0.12922f
+C436 VDD.t24 GND 0.11995f
+C437 VDD.t4 GND 0.11995f
+C438 VDD.t37 GND 0.12922f
+C439 VDD.t53 GND 0.12922f
+C440 VDD.t50 GND 0.11995f
+C441 VDD.t55 GND 0.11995f
+C442 VDD.t23 GND 0.12922f
+C443 VDD.t0 GND 0.12922f
+C444 VDD.t87 GND 0.11995f
+C445 VDD.t30 GND 0.11995f
+C446 VDD.t19 GND 0.12922f
+C447 VDD.t52 GND 0.12922f
+C448 VDD.t82 GND 0.11995f
+C449 VDD.t17 GND 0.11995f
+C450 VDD.t27 GND 0.12922f
+C451 VDD.t29 GND 0.12922f
+C452 VDD.t80 GND 0.35608f
+C453 VDD.n1 GND 0.54356f
+C454 VDD.t81 GND 0.32737f
+C455 VDD.t18 GND 0.55598f
+C456 VDD.t5 GND 0.52981f
+C457 VDD.t14 GND 0.61657f
+C458 VDD.t9 GND 0.57113f
+C459 VDD.t26 GND 0.46647f
+C460 VDD.t34 GND 0.41971f
+C461 VDD.t61 GND 1.74547f
+C462 VDD.t63 GND 0.37739f
+.ends
+

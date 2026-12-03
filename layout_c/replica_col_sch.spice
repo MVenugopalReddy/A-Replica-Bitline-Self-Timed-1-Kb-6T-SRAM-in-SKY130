@@ -1,0 +1,43 @@
+* schematic of the replica column
+.subckt rep6t BL BLB WL VDD GND
+XP1 Q VDD VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42
+XN1 Q VDD GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+XP2 VDD Q VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42
+XN2 VDD Q GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+XN3 BL WL Q GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XN4 BLB WL VDD GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+.ends
+.subckt replica_col_sch RBL RBLB RWL GND VDD
+Xr0 RBL RBLB RWL VDD GND rep6t
+Xr1 RBL RBLB RWL VDD GND rep6t
+Xr2 RBL RBLB RWL VDD GND rep6t
+Xr3 RBL RBLB RWL VDD GND rep6t
+Xr4 RBL RBLB RWL VDD GND rep6t
+Xr5 RBL RBLB RWL VDD GND rep6t
+Xr6 RBL RBLB RWL VDD GND rep6t
+Xr7 RBL RBLB RWL VDD GND rep6t
+Xr8 RBL RBLB RWL VDD GND rep6t
+Xr9 RBL RBLB RWL VDD GND rep6t
+Xd10 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd11 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd12 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd13 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd14 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd15 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd16 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd17 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd18 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd19 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd20 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd21 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd22 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd23 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd24 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd25 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd26 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd27 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd28 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd29 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd30 RBL RBLB GND VDD GND 01_6t_sram_cell
+Xd31 RBL RBLB GND VDD GND 01_6t_sram_cell
+.ends

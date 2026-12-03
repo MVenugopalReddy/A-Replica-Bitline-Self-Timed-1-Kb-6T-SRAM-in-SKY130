@@ -1,0 +1,78 @@
+* ============================================================
+* Testbench: 5:32 row decoder (Module 5, includes 2:4 decoder = Module 6)
+* Sky130A, TT corner, VDD = 1.8 V, each word line loaded with 50 fF
+* (50 fF ~ 32 cells x 2 access-transistor gates + wire)
+* Address steps 0,1,2,...,31 every 2 ns. EN pulses high in the middle
+* of each slot (address stable first), so only one WL pulses per slot.
+* Afterwards run:  python3 dec_check.py
+* ============================================================
+.lib /home/venugopal/VLSI/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include 05_decoder5x32_sub.spice
+
+VDD vdd 0 1.8
+* address bits: A_b toggles every 2 ns * 2^b
+VA0 a0 0 PULSE(0 1.8 2n 50p 50p 1.95n 4n)
+VA1 a1 0 PULSE(0 1.8 4n 50p 50p 3.95n 8n)
+VA2 a2 0 PULSE(0 1.8 8n 50p 50p 7.95n 16n)
+VA3 a3 0 PULSE(0 1.8 16n 50p 50p 15.95n 32n)
+VA4 a4 0 PULSE(0 1.8 32n 50p 50p 31.95n 64n)
+* enable: high from 0.5 ns to 1.5 ns inside each 2 ns slot
+VEN en 0 PULSE(0 1.8 0.5n 50p 50p 0.95n 2n)
+
+Xdec a0 a1 a2 a3 a4 en
++ wl0 wl1 wl2 wl3 wl4 wl5 wl6 wl7
++ wl8 wl9 wl10 wl11 wl12 wl13 wl14 wl15
++ wl16 wl17 wl18 wl19 wl20 wl21 wl22 wl23
++ wl24 wl25 wl26 wl27 wl28 wl29 wl30 wl31
++ vdd 0 05_decoder5x32
+CWL0 wl0 0 50f
+CWL1 wl1 0 50f
+CWL2 wl2 0 50f
+CWL3 wl3 0 50f
+CWL4 wl4 0 50f
+CWL5 wl5 0 50f
+CWL6 wl6 0 50f
+CWL7 wl7 0 50f
+CWL8 wl8 0 50f
+CWL9 wl9 0 50f
+CWL10 wl10 0 50f
+CWL11 wl11 0 50f
+CWL12 wl12 0 50f
+CWL13 wl13 0 50f
+CWL14 wl14 0 50f
+CWL15 wl15 0 50f
+CWL16 wl16 0 50f
+CWL17 wl17 0 50f
+CWL18 wl18 0 50f
+CWL19 wl19 0 50f
+CWL20 wl20 0 50f
+CWL21 wl21 0 50f
+CWL22 wl22 0 50f
+CWL23 wl23 0 50f
+CWL24 wl24 0 50f
+CWL25 wl25 0 50f
+CWL26 wl26 0 50f
+CWL27 wl27 0 50f
+CWL28 wl28 0 50f
+CWL29 wl29 0 50f
+CWL30 wl30 0 50f
+CWL31 wl31 0 50f
+
+.tran 10p 64n
+
+* ---- quick checks visible in the terminal ----
+* EN rises (50%) -> WL0 rises (50%)   (address 0, first slot)
+.meas tran t_en_wl0  TRIG v(en) VAL=0.9 RISE=1  TARG v(wl0)  VAL=0.9 RISE=1
+* EN rises -> WL31 rises (address 31, last slot)
+.meas tran t_en_wl31 TRIG v(en) VAL=0.9 RISE=32 TARG v(wl31) VAL=0.9 RISE=1
+* EN falls -> WL31 falls
+.meas tran t_en_wl31_off TRIG v(en) VAL=0.9 FALL=32 TARG v(wl31) VAL=0.9 FALL=1
+* average supply power over the whole test
+.meas tran p_avg AVG par('-1.8*i(VDD)') FROM=0 TO=64n
+
+.control
+run
+wrdata dec_waves.txt v(en) v(wl0) v(wl1) v(wl2) v(wl3) v(wl4) v(wl5) v(wl6) v(wl7) v(wl8) v(wl9) v(wl10) v(wl11) v(wl12) v(wl13) v(wl14) v(wl15) v(wl16) v(wl17) v(wl18) v(wl19) v(wl20) v(wl21) v(wl22) v(wl23) v(wl24) v(wl25) v(wl26) v(wl27) v(wl28) v(wl29) v(wl30) v(wl31)
+plot v(en)+10 v(a0)+8 v(a1)+6 v(wl0) v(wl1)+2 v(wl2)+4 v(wl3) v(wl31)+2 xlimit 0 10n title 'Decoder: EN(+10) A0(+8) A1(+6) | WL0..WL3'
+.endc
+.end

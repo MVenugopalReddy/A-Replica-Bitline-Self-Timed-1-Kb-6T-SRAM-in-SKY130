@@ -1,0 +1,100 @@
+* ============================================================
+* Testbench: full column = precharge + write driver + 6T cell + sense amp
+* Sky130A, TT corner, VDD = 1.8 V, bit-line load 50 fF each
+* Sequence (cell starts storing 0):
+*   0-1 ns       PRECHARGE
+*   1.2-3 ns     WRITE 1
+*   3-4.5 ns     PRECHARGE
+*   4.7-5.2 ns   READ 1  (WL on; SAE fires at 4.85 ns) -> DOUT = 1
+*   5.5-7 ns     PRECHARGE
+*   7.2-9 ns     WRITE 0
+*   9-10.5 ns    PRECHARGE
+*   10.7-11.2 ns READ 0  (WL on; SAE fires at 10.85 ns) -> DOUT = 0
+* ============================================================
+.lib /home/venugopal/VLSI/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* ---- Sense amplifier (same as 04_sense_amp.sch) ----
+.subckt sense_amp BL BLB SAE DOUT DOUTB VDD GND
+XMP3 SO  SAE BL  VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP4 SOB SAE BLB VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP1 SO  SOB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+XMN1 SO  SOB TAIL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMP2 SOB SO  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+XMN2 SOB SO  TAIL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMN3 TAIL SAE GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMP5 DOUT  SOB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMN5 DOUT  SOB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMP6 DOUTB SO  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMN6 DOUTB SO  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+.ends
+
+* ---- Write driver (Module 3) ----
+.subckt write_driver DIN WE BL BLB VDD GND
+XMP1 DINB DIN VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMN1 DINB DIN GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMN2 BL   WE   n1  GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMN3 n1   DINB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMN4 BLB  WE   n2  GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMN5 n2   DIN  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+.ends
+
+* ---- Precharge (Module 2) ----
+.subckt precharge BL BLB PRE_B VDD
+XMP1 BL  PRE_B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP2 BLB PRE_B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP3 BLB PRE_B BL  VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+.ends
+
+* ---- 6T cell (Module 1) ----
+.subckt sram6t BL BLB WL VDD GND
+XP1 Q  QB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN1 Q  QB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XP2 QB Q  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN2 QB Q  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XN3 BL  WL Q  GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+XN4 BLB WL QB GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+.ends
+
+VDD vdd 0 1.8
+
+Xpc   bl blb pre_b vdd precharge
+Xwd   din we bl blb vdd 0 write_driver
+Xcell bl blb wl vdd 0 sram6t
+Xsa   bl blb sae dout doutb vdd 0 sense_amp
+CBL  bl  0 50f
+CBLB blb 0 50f
+* load on outputs (next stage)
+CDO  dout  0 5f
+CDOB doutb 0 5f
+
+* ---- Control signals ----
+VPRE pre_b 0 PWL(0 0  1n 0 1.05n 1.8  3n 1.8 3.05n 0  4.5n 0 4.55n 1.8  5.5n 1.8 5.55n 0  7n 0 7.05n 1.8  9n 1.8 9.05n 0  10.5n 0 10.55n 1.8)
+VWE  we    0 PWL(0 0  1.2n 0 1.25n 1.8  2.8n 1.8 2.85n 0  7.2n 0 7.25n 1.8  8.8n 1.8 8.85n 0)
+VDIN din   0 PWL(0 1.8  6n 1.8 6.05n 0)
+VWL  wl    0 PWL(0 0  1.3n 0 1.35n 1.8  2.8n 1.8 2.85n 0  4.7n 0 4.75n 1.8  5.2n 1.8 5.25n 0  7.3n 0 7.35n 1.8  8.8n 1.8 8.85n 0  10.7n 0 10.75n 1.8  11.2n 1.8 11.25n 0)
+VSAE sae   0 PWL(0 0  4.85n 0 4.9n 1.8  5.5n 1.8 5.55n 0  10.85n 0 10.9n 1.8  11.5n 1.8 11.55n 0)
+
+.ic V(Xcell.Q)=0 V(Xcell.QB)=1.8 V(bl)=1.8 V(blb)=1.8
+.tran 5p 12n uic
+
+* ---- Measurements ----
+* Bit-line differential available when SAE fires
+.meas tran dv_at_sae1 FIND par('abs(v(bl)-v(blb))') AT=4.875n
+.meas tran dv_at_sae0 FIND par('abs(v(bl)-v(blb))') AT=10.875n
+* Sense-amp delay: SAE rises (50%) -> output reaches 50%
+.meas tran t_sa1 TRIG v(sae) VAL=0.9 RISE=1 TARG v(dout)  VAL=0.9 RISE=1 TD=4.8n
+.meas tran t_sa0 TRIG v(sae) VAL=0.9 RISE=2 TARG v(doutb) VAL=0.9 RISE=1 TD=10.8n
+* Read access time: WL rises (50%) -> output reaches 50%
+.meas tran t_access1 TRIG v(wl) VAL=0.9 RISE=2 TARG v(dout)  VAL=0.9 RISE=1 TD=4.8n
+.meas tran t_access0 TRIG v(wl) VAL=0.9 RISE=4 TARG v(doutb) VAL=0.9 RISE=1 TD=10.8n
+* Output values after each read
+.meas tran dout_read1 FIND v(dout) AT=5.3n
+.meas tran dout_read0 FIND v(dout) AT=11.3n
+* Bit-line swing actually used (small swing saves power)
+.meas tran bl_min_read0 MIN v(bl) FROM=10.7n TO=11.5n
+
+.control
+run
+plot v(wl)+12 v(sae)+8 v(dout)+4 v(bl) v(blb) title 'Sense amp: WL(+12) SAE(+8) DOUT(+4) | BL, BLB'
+.endc
+.end

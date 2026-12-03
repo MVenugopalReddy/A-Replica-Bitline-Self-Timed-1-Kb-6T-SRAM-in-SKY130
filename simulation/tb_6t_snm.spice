@@ -1,0 +1,39 @@
+* ============================================================
+* 6T SRAM Static Noise Margin (butterfly curves)
+* Sky130A, TT corner, VDD = 1.8 V
+* Each half-cell inverter is swept open-loop (feedback broken).
+*   HOLD SNM : WL = 0 V   (access transistors off)
+*   READ SNM : WL = VDD, BL = BLB = VDD (precharged bit lines)
+* Run 1 writes snm_hold.txt, run 2 writes snm_read.txt
+* Then run:  python3 snm.py
+* ============================================================
+.lib /home/venugopal/VLSI/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+VDD vdd 0 1.8
+VBL bl  0 1.8
+VWL wl  0 0
+VIN vin 0 0
+
+* ---- Left half-cell: P1/N1 inverter + N3 access to BL ----
+XP1 ql vin vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN1 ql vin 0   0   sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XN3 bl wl  ql  0   sky130_fd_pr__nfet_01v8 L=0.15 W=0.5  nf=1
+
+* ---- Right half-cell: P2/N2 inverter + N4 access to BLB ----
+XP2 qr vin vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN2 qr vin 0   0   sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XN4 bl wl  qr  0   sky130_fd_pr__nfet_01v8 L=0.15 W=0.5  nf=1
+
+.control
+* ---- HOLD: word line off ----
+alter VWL dc = 0
+dc VIN 0 1.8 0.002
+wrdata snm_hold.txt v(ql) v(qr)
+plot v(ql) v(qr) title 'HOLD: inverter VTCs (WL = 0)'
+* ---- READ: word line on, bit lines at VDD ----
+alter VWL dc = 1.8
+dc VIN 0 1.8 0.002
+wrdata snm_read.txt v(ql) v(qr)
+plot v(ql) v(qr) title 'READ: inverter VTCs (WL = VDD)'
+.endc
+.end

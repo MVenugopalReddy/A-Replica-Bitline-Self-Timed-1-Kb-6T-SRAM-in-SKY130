@@ -1,0 +1,6 @@
+.subckt sram_c_2x2_sch BL0 BL1 BLB0 BLB1 WL0 WL1 VDD GND
+Xr0c0 BL0 BLB0 WL0 VDD GND 01_6t_sram_cell
+Xr0c1 BL1 BLB1 WL0 VDD GND 01_6t_sram_cell
+Xr1c0 BL0 BLB0 WL1 VDD GND 01_6t_sram_cell
+Xr1c1 BL1 BLB1 WL1 VDD GND 01_6t_sram_cell
+.ends

@@ -1,0 +1,152 @@
+
+Magic 8.3 revision 677 - Compiled on Sat Jul 25 01:15:05 IST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=10240]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "pex_rc.tcl" from command line.
+Cell replica_col read from current working directory
+Cell sram6t_r read from current working directory
+Cell sram6t_d read from current working directory
+Extracting replica_col_flat into replica_col_flat.ext:
+Processing replica_col_flat
+replica_col_flat: 10 warnings
+Processing cell replica_col_flat for resistance extraction.
+Extracting sram6t_d_20.Q
+Extracting sram6t_d_20.QB
+Extracting sram6t_d_19.QB
+Extracting sram6t_d_19.Q
+Extracting sram6t_d_18.Q
+Extracting sram6t_d_18.QB
+Extracting sram6t_d_17.QB
+Extracting sram6t_d_17.Q
+Extracting sram6t_d_16.Q
+Extracting sram6t_d_16.QB
+Extracting sram6t_d_15.QB
+Extracting sram6t_d_15.Q
+Extracting sram6t_d_14.Q
+Extracting sram6t_d_14.QB
+Extracting sram6t_d_13.QB
+Extracting sram6t_d_13.Q
+Extracting sram6t_d_12.Q
+Extracting sram6t_d_12.QB
+Extracting sram6t_d_11.QB
+Extracting sram6t_d_11.Q
+Extracting sram6t_d_10.Q
+Extracting sram6t_d_10.QB
+Extracting sram6t_d_9.QB
+Extracting sram6t_d_9.Q
+Extracting sram6t_d_8.Q
+Extracting sram6t_d_8.QB
+Extracting sram6t_d_7.QB
+Extracting sram6t_d_7.Q
+Extracting sram6t_d_6.Q
+Extracting sram6t_d_6.QB
+Extracting sram6t_d_5.QB
+Extracting sram6t_d_5.Q
+Extracting sram6t_d_4.Q
+Extracting sram6t_d_4.QB
+Extracting sram6t_d_3.QB
+Extracting sram6t_d_3.Q
+Extracting sram6t_d_2.Q
+Extracting sram6t_d_2.QB
+Extracting sram6t_d_1.QB
+Extracting sram6t_d_1.Q
+Extracting sram6t_d_0.Q
+Extracting sram6t_d_0.QB
+Extracting sram6t_r_9.Q
+Extracting sram6t_r_8.Q
+Extracting sram6t_r_7.Q
+Extracting sram6t_r_6.Q
+Extracting sram6t_r_5.Q
+Extracting sram6t_r_4.Q
+Extracting sram6t_r_3.Q
+Extracting sram6t_r_2.Q
+Extracting sram6t_r_1.Q
+Extracting sram6t_r_0.Q
+Extracting GND
+Extracting VDD
+Extracting RBLB
+Extracting RBL
+Extracting RWL
+Total Nets: 59
+Nets extracted: 57 (0.966102)
+Nets output: 2 (0.033898)
+Total of 10 warnings.
+exttosim finished.
+Note:  This option has been deprecated and is unused.
+Extracting sram6t_d_21.QB
+Extracting sram6t_d_21.Q
+Extracting sram6t_d_20.Q
+Extracting sram6t_d_20.QB
+Extracting sram6t_d_19.QB
+Extracting sram6t_d_19.Q
+Extracting sram6t_d_18.Q
+Extracting sram6t_d_18.QB
+Extracting sram6t_d_17.QB
+Extracting sram6t_d_17.Q
+Extracting sram6t_d_16.Q
+Extracting sram6t_d_16.QB
+Extracting sram6t_d_15.QB
+Extracting sram6t_d_15.Q
+Extracting sram6t_d_14.Q
+Extracting sram6t_d_14.QB
+Extracting sram6t_d_13.QB
+Extracting sram6t_d_13.Q
+Extracting sram6t_d_12.Q
+Extracting sram6t_d_12.QB
+Extracting sram6t_d_11.QB
+Extracting sram6t_d_11.Q
+Extracting sram6t_d_10.Q
+Extracting sram6t_d_10.QB
+Extracting sram6t_d_9.QB
+Extracting sram6t_d_9.Q
+Extracting sram6t_d_8.Q
+Extracting sram6t_d_8.QB
+Extracting sram6t_d_7.QB
+Extracting sram6t_d_7.Q
+Extracting sram6t_d_6.Q
+Extracting sram6t_d_6.QB
+Extracting sram6t_d_5.QB
+Extracting sram6t_d_5.Q
+Extracting sram6t_d_4.Q
+Extracting sram6t_d_4.QB
+Extracting sram6t_d_3.QB
+Extracting sram6t_d_3.Q
+Extracting sram6t_d_2.Q
+Extracting sram6t_d_2.QB
+Extracting sram6t_d_1.QB
+Extracting sram6t_d_1.Q
+Extracting sram6t_d_0.Q
+Extracting sram6t_d_0.QB
+Extracting sram6t_r_9.Q
+Extracting sram6t_r_8.Q
+Extracting sram6t_r_7.Q
+Extracting sram6t_r_6.Q
+Extracting sram6t_r_5.Q
+Extracting sram6t_r_4.Q
+Extracting sram6t_r_3.Q
+Extracting sram6t_r_2.Q
+Extracting sram6t_r_1.Q
+Extracting sram6t_r_0.Q
+Extracting GND
+Extracting VDD
+Extracting RBLB
+Extracting RBL
+Extracting RWL
+Total Nets: 59
+Nets extracted: 59 (1.000000)
+Nets output: 2 (0.033898)
+exttospice finished.

@@ -1,0 +1,6 @@
+set XSCHEM_LIBRARY_PATH {}
+append XSCHEM_LIBRARY_PATH :/usr/local/share/xschem/xschem_library/devices
+append XSCHEM_LIBRARY_PATH :/usr/share/xschem/xschem_library/devices
+append XSCHEM_LIBRARY_PATH :$env(HOME)/VLSI/open_pdks/sky130/sky130A/libs.tech/xschem
+append XSCHEM_LIBRARY_PATH :[pwd]
+set netlist_dir $env(HOME)/VLSI/SRAM_1KB/simulation

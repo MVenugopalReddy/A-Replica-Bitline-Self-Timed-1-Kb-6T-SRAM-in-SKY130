@@ -1,0 +1,55 @@
+* NGSPICE file created from replica_col.ext - technology: sky130A
+
+.subckt sram6t_d BL VDD GND BLB WL GND_uq0 VDD_uq0 w_366_n66# VSUBS
+X0 GND Q QB VSUBS sky130_fd_pr__nfet_01v8 ad=0.325 pd=2.65 as=0.14375 ps=1.325 w=1 l=0.15
+X1 Q QB GND_uq0 VSUBS sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.29 ps=2.58 w=1 l=0.15
+X2 Q QB VDD_uq0 w_366_n66# sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.1218 ps=1.42 w=0.42 l=0.15
+X3 BL WL Q VSUBS sky130_fd_pr__nfet_01v8 ad=0.1625 pd=1.65 as=0.14375 ps=1.325 w=0.5 l=0.15
+X4 VDD Q QB w_366_n66# sky130_fd_pr__pfet_01v8 ad=0.1365 pd=1.49 as=0.1386 ps=1.5 w=0.42 l=0.15
+X5 QB WL BLB VSUBS sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.145 ps=1.58 w=0.5 l=0.15
+.ends
+
+.subckt sram6t_r BL VDD GND BLB WL GND_uq0 VDD_uq0 w_366_n66# VSUBS
+X0 GND Q VDD VSUBS sky130_fd_pr__nfet_01v8 ad=0.325 pd=2.65 as=0.14375 ps=1.325 w=1 l=0.15
+X1 Q VDD GND_uq0 VSUBS sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.29 ps=2.58 w=1 l=0.15
+X2 Q VDD VDD_uq0 w_366_n66# sky130_fd_pr__pfet_01v8 ad=0.1197 pd=1.41 as=0.1218 ps=1.42 w=0.42 l=0.15
+X3 BL WL Q VSUBS sky130_fd_pr__nfet_01v8 ad=0.1625 pd=1.65 as=0.14375 ps=1.325 w=0.5 l=0.15
+X4 VDD Q VDD w_366_n66# sky130_fd_pr__pfet_01v8 ad=0.1365 pd=1.49 as=0.2751 ps=2.99 w=0.42 l=0.15
+X5 VDD WL BLB VSUBS sky130_fd_pr__nfet_01v8 ad=0.14375 pd=1.325 as=0.145 ps=1.58 w=0.5 l=0.15
+.ends
+
+.subckt replica_col RBL RBLB RWL GND VDD
+Xsram6t_d_13 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_14 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_15 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_16 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_17 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_0 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_18 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_1 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_19 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_3 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_2 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_4 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_5 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_6 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_7 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_8 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_9 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_r_0 RBL VDD GND RBLB RWL GND VDD VDD GND sram6t_r
+Xsram6t_r_1 RBL VDD GND RBLB RWL GND VDD VDD GND sram6t_r
+Xsram6t_r_2 RBL VDD GND RBLB RWL GND VDD VDD GND sram6t_r
+Xsram6t_r_4 RBL VDD GND RBLB RWL GND VDD VDD GND sram6t_r
+Xsram6t_r_3 RBL VDD GND RBLB RWL GND VDD VDD GND sram6t_r
+Xsram6t_r_5 RBL VDD GND RBLB RWL GND VDD VDD GND sram6t_r
+Xsram6t_r_6 RBL VDD GND RBLB RWL GND VDD VDD GND sram6t_r
+Xsram6t_r_7 RBL VDD GND RBLB RWL GND VDD VDD GND sram6t_r
+Xsram6t_r_8 RBL VDD GND RBLB RWL GND VDD VDD GND sram6t_r
+Xsram6t_r_9 RBL VDD GND RBLB RWL GND VDD VDD GND sram6t_r
+Xsram6t_d_20 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_21 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_11 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_10 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+Xsram6t_d_12 RBL VDD GND RBLB GND GND VDD VDD GND sram6t_d
+.ends
+

@@ -1,0 +1,68 @@
+* ============================================================
+* Testbench: bit-line precharge + equaliser with one 6T cell
+* Sky130A, TT corner, VDD = 1.8 V, bit-line load 50 fF each
+* Sequence:
+*   0-1 ns   : BL = 0 V, BLB = 1.8 V (worst case, just after a write)
+*   1-3 ns   : PRECHARGE (PRE_B low)  -> BL, BLB pulled to VDD, equalised
+*   3.2-5 ns : READ the cell (stores 0) -> BL discharges, BLB stays high
+*   5.5-7.5ns: PRECHARGE again -> bit lines restored for next access
+* ============================================================
+.lib /home/venugopal/VLSI/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* ---- Precharge circuit (same as 02_precharge.sch) ----
+.subckt precharge BL BLB PRE_B VDD
+XMP1 BL  PRE_B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP2 BLB PRE_B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP3 BLB PRE_B BL  VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+.ends
+
+* ---- 6T cell (verified in Module 1) ----
+.subckt sram6t BL BLB WL VDD GND
+XP1 Q  QB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN1 Q  QB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XP2 QB Q  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN2 QB Q  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XN3 BL  WL Q  GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+XN4 BLB WL QB GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+.ends
+
+* ---- Supplies (separate source for precharge to measure its energy) ----
+VDD  vdd  0 1.8
+VPC  vddpc 0 1.8
+
+* ---- Circuits ----
+Xpc   bl blb pre_b vddpc precharge
+Xcell bl blb wl vdd 0 sram6t
+CBL  bl  0 50f
+CBLB blb 0 50f
+
+* ---- Control signals ----
+VPRE pre_b 0 PWL(0 1.8  1n 1.8 1.05n 0  3n 0 3.05n 1.8  5.5n 1.8 5.55n 0  7.5n 0 7.55n 1.8)
+VWL  wl    0 PWL(0 0  3.2n 0 3.25n 1.8  5n 1.8 5.05n 0)
+
+* ---- Initial state: cell stores 0, bit lines as left by a write ----
+.ic V(bl)=0 V(blb)=1.8 V(Xcell.Q)=0 V(Xcell.QB)=1.8
+
+.tran 5p 8n uic
+
+* ---- Measurements ----
+* Precharge time: PRE_B falls (50%) -> BL reaches 95% of VDD (1.71 V)
+.meas tran t_precharge TRIG v(pre_b) VAL=0.9 FALL=1 TARG v(bl) VAL=1.71 RISE=1
+* Bit-line mismatch left at the end of precharge (should be ~0)
+.meas tran dv_end_pre FIND par('v(blb)-v(bl)') AT=3n
+* Read: WL rises (50%) -> BL is 100 mV below BLB
+.meas tran t_read TRIG v(wl) VAL=0.9 RISE=1 TARG par('v(blb)-v(bl)') VAL=0.1 RISE=1
+* Bit-line differential at end of read
+.meas tran dv_read FIND par('v(blb)-v(bl)') AT=5n
+* Second precharge (restore after read): time to 95%
+.meas tran t_restore TRIG v(pre_b) VAL=0.9 FALL=2 TARG v(bl) VAL=1.71 RISE=2
+* Energy drawn by the precharge circuit during first precharge
+
+.control
+run
+meas tran q_pre INTEG i(VPC) FROM=1n TO=3n
+let e_pre_fJ = -q_pre*1.8e15
+print e_pre_fJ
+plot v(pre_b)+4 v(wl)+4 v(bl) v(blb) title 'Precharge: PRE_B, WL (top, +4 V) | BL, BLB (bottom)'
+.endc
+.end

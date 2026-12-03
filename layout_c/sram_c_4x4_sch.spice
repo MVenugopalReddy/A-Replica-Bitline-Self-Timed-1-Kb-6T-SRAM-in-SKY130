@@ -1,0 +1,18 @@
+.subckt sram_c_4x4_sch BL0 BL1 BL2 BL3 BLB0 BLB1 BLB2 BLB3 WL0 WL1 WL2 WL3 VDD GND
+Xr0c0 BL0 BLB0 WL0 VDD GND 01_6t_sram_cell
+Xr0c1 BL1 BLB1 WL0 VDD GND 01_6t_sram_cell
+Xr0c2 BL2 BLB2 WL0 VDD GND 01_6t_sram_cell
+Xr0c3 BL3 BLB3 WL0 VDD GND 01_6t_sram_cell
+Xr1c0 BL0 BLB0 WL1 VDD GND 01_6t_sram_cell
+Xr1c1 BL1 BLB1 WL1 VDD GND 01_6t_sram_cell
+Xr1c2 BL2 BLB2 WL1 VDD GND 01_6t_sram_cell
+Xr1c3 BL3 BLB3 WL1 VDD GND 01_6t_sram_cell
+Xr2c0 BL0 BLB0 WL2 VDD GND 01_6t_sram_cell
+Xr2c1 BL1 BLB1 WL2 VDD GND 01_6t_sram_cell
+Xr2c2 BL2 BLB2 WL2 VDD GND 01_6t_sram_cell
+Xr2c3 BL3 BLB3 WL2 VDD GND 01_6t_sram_cell
+Xr3c0 BL0 BLB0 WL3 VDD GND 01_6t_sram_cell
+Xr3c1 BL1 BLB1 WL3 VDD GND 01_6t_sram_cell
+Xr3c2 BL2 BLB2 WL3 VDD GND 01_6t_sram_cell
+Xr3c3 BL3 BLB3 WL3 VDD GND 01_6t_sram_cell
+.ends

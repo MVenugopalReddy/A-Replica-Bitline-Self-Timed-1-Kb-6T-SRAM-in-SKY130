@@ -1,0 +1,227 @@
+* replica-bitline column test  mode=fixed dly=241 corner=tt vdd=1.62 lib=/home/venugopal/VLSI/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+.lib /home/venugopal/VLSI/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.temp 27
+.subckt sram6t BL BLB WL VDD GND
+XP1 Q  QB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42
+XN1 Q  QB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+XP2 QB Q  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42
+XN2 QB Q  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+XN3 BL  WL Q  GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XN4 BLB WL QB GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+.ends
+* replica cell: access + pull-down of a cell permanently storing 0 (matches a real read-0 path)
+.subckt rcell RBL RWL VDD GND
+XA RBL RWL q GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XD q VDD GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+.ends
+* dummy replica cell: access transistor off (same RBL junction load as an unselected cell)
+.subckt dcell RBL VDD GND
+XA RBL GND q GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XD q VDD GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+.ends
+.subckt precharge BL BLB PRE_B VDD
+XMP1 BL  PRE_B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0
+XMP2 BLB PRE_B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0
+XMP3 BLB PRE_B BL  VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5
+.ends
+.subckt sense_amp BL BLB SAE DOUT DOUTB VDD GND
+XMP3 SO  SAE BL  VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0
+XMP4 SOB SAE BLB VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0
+XMP1 SO  SOB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5
+XMN1 SO  SOB TAIL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+XMP2 SOB SO  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5
+XMN2 SOB SO  TAIL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+XMN3 TAIL SAE GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0
+XMP5 DOUT  SOB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84
+XMN5 DOUT  SOB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42
+XMP6 DOUTB SO  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84
+XMN6 DOUTB SO  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42
+.ends
+.subckt nand3 A B C Y VDD GND
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84
+XMP2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84
+XMP3 Y C VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84
+XMN1 Y A n1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.26
+XMN2 n1 B n2 GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.26
+XMN3 n2 C GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.26
+.ends
+.subckt nand2 A B Y VDD GND
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84
+XMP2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84
+XMN1 Y A n1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.84
+XMN2 n1 B GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.84
+.ends
+.subckt inv A Y VDD GND wp=0.84 wn=0.42
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W={wp}
+XMN1 Y A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W={wn}
+.ends
+.subckt tg A B S SB VDD GND
+XN A S B GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0
+XP B SB A VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0
+.ends
+
+VDD vdd 0 1.62
+VPRE pre_b 0 PWL(0 0 1n 0 1.05n 1.62 3n 1.62 3.05n 0)
+VEN en 0 PWL(0 0 1.2n 0 1.25n 1.62 1.9n 1.62 1.95n 0)
+VWEB web 0 1.62
+Xg  vdd vdd en wlb vdd 0 nand3
+Xd  wlb wl vdd 0 inv wp=6.0 wn=3.0
+Xcell bl blb wl vdd 0 sram6t
+XWg0 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg1 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg2 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg3 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg4 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg5 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg6 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg7 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg8 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg9 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg10 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg11 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg12 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg13 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg14 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg15 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg16 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg17 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg18 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg19 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg20 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg21 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg22 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg23 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg24 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg25 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg26 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg27 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg28 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg29 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg30 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg31 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg32 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg33 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg34 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg35 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg36 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg37 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg38 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg39 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg40 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg41 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg42 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg43 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg44 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg45 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg46 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg47 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg48 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg49 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg50 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg51 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg52 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg53 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg54 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg55 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg56 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg57 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg58 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg59 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg60 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+XWg61 0 wl 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.5
+CWL wl 0 55f
+Xo0 bl blb 0 vdd 0 sram6t
+Xo1 bl blb 0 vdd 0 sram6t
+Xo2 bl blb 0 vdd 0 sram6t
+Xo3 bl blb 0 vdd 0 sram6t
+Xo4 bl blb 0 vdd 0 sram6t
+Xo5 bl blb 0 vdd 0 sram6t
+Xo6 bl blb 0 vdd 0 sram6t
+Xo7 bl blb 0 vdd 0 sram6t
+Xo8 bl blb 0 vdd 0 sram6t
+Xo9 bl blb 0 vdd 0 sram6t
+Xo10 bl blb 0 vdd 0 sram6t
+Xo11 bl blb 0 vdd 0 sram6t
+Xo12 bl blb 0 vdd 0 sram6t
+Xo13 bl blb 0 vdd 0 sram6t
+Xo14 bl blb 0 vdd 0 sram6t
+Xo15 bl blb 0 vdd 0 sram6t
+Xo16 bl blb 0 vdd 0 sram6t
+Xo17 bl blb 0 vdd 0 sram6t
+Xo18 bl blb 0 vdd 0 sram6t
+Xo19 bl blb 0 vdd 0 sram6t
+Xo20 bl blb 0 vdd 0 sram6t
+Xo21 bl blb 0 vdd 0 sram6t
+Xo22 bl blb 0 vdd 0 sram6t
+Xo23 bl blb 0 vdd 0 sram6t
+Xo24 bl blb 0 vdd 0 sram6t
+Xo25 bl blb 0 vdd 0 sram6t
+Xo26 bl blb 0 vdd 0 sram6t
+Xo27 bl blb 0 vdd 0 sram6t
+Xo28 bl blb 0 vdd 0 sram6t
+Xo29 bl blb 0 vdd 0 sram6t
+Xo30 bl blb 0 vdd 0 sram6t
+Xpc bl blb pre_b vdd precharge
+CBL bl 0 10f
+CBLB blb 0 10f
+Xinvs vdd selb vdd 0 inv
+Xmux bl dl vdd selb vdd 0 tg
+Xmuxb blb dlb vdd selb vdd 0 tg
+Xmo0 0 dl 0 vdd vdd 0 tg
+Xmob0 0 dlb 0 vdd vdd 0 tg
+Xmo1 0 dl 0 vdd vdd 0 tg
+Xmob1 0 dlb 0 vdd vdd 0 tg
+Xmo2 0 dl 0 vdd vdd 0 tg
+Xmob2 0 dlb 0 vdd vdd 0 tg
+Xpcd dl dlb pre_b vdd precharge
+Xsa dl dlb sae dout doutb vdd 0 sense_amp
+CDO dout 0 5f
+VSAE sae 0 PWL(0 0 1.4410n 0 1.4910n 1.62 2.5n 1.62 2.55n 0)
+CSAE sae 0 40f
+.ic V(xcell.q)=0 V(xcell.qb)=1.62
+.ic V(xo0.q)=1.62 V(xo0.qb)=0
+.ic V(xo1.q)=1.62 V(xo1.qb)=0
+.ic V(xo2.q)=1.62 V(xo2.qb)=0
+.ic V(xo3.q)=1.62 V(xo3.qb)=0
+.ic V(xo4.q)=1.62 V(xo4.qb)=0
+.ic V(xo5.q)=1.62 V(xo5.qb)=0
+.ic V(xo6.q)=1.62 V(xo6.qb)=0
+.ic V(xo7.q)=1.62 V(xo7.qb)=0
+.ic V(xo8.q)=1.62 V(xo8.qb)=0
+.ic V(xo9.q)=1.62 V(xo9.qb)=0
+.ic V(xo10.q)=1.62 V(xo10.qb)=0
+.ic V(xo11.q)=1.62 V(xo11.qb)=0
+.ic V(xo12.q)=1.62 V(xo12.qb)=0
+.ic V(xo13.q)=1.62 V(xo13.qb)=0
+.ic V(xo14.q)=1.62 V(xo14.qb)=0
+.ic V(xo15.q)=1.62 V(xo15.qb)=0
+.ic V(xo16.q)=1.62 V(xo16.qb)=0
+.ic V(xo17.q)=1.62 V(xo17.qb)=0
+.ic V(xo18.q)=1.62 V(xo18.qb)=0
+.ic V(xo19.q)=1.62 V(xo19.qb)=0
+.ic V(xo20.q)=1.62 V(xo20.qb)=0
+.ic V(xo21.q)=1.62 V(xo21.qb)=0
+.ic V(xo22.q)=1.62 V(xo22.qb)=0
+.ic V(xo23.q)=1.62 V(xo23.qb)=0
+.ic V(xo24.q)=1.62 V(xo24.qb)=0
+.ic V(xo25.q)=1.62 V(xo25.qb)=0
+.ic V(xo26.q)=1.62 V(xo26.qb)=0
+.ic V(xo27.q)=1.62 V(xo27.qb)=0
+.ic V(xo28.q)=1.62 V(xo28.qb)=0
+.ic V(xo29.q)=1.62 V(xo29.qb)=0
+.ic V(xo30.q)=1.62 V(xo30.qb)=0
+.tran 2p 3n uic
+.control
+run
+meas tran t_en  WHEN v(en)=0.81 RISE=1 TD=1n
+meas tran t_sae WHEN v(sae)=0.81 RISE=1 TD=1.1n
+let sae_dly = (t_sae - t_en)*1e12
+meas tran dv FIND v(dlb) AT=t_sae
+meas tran dv2 FIND v(dl) AT=t_sae
+let dv_mv = (dv - dv2)*1000
+meas tran t_out WHEN v(doutb)=0.81 RISE=1 TD=1.1n
+let acc = (t_out - t_en)*1e12
+meas tran doutb_end FIND v(doutb) AT=2.4n
+echo "RESULT sae_dly_ps $&sae_dly dv_mV $&dv_mv access_ps $&acc doutb $&doutb_end"
+.endc
+.end

@@ -1,0 +1,24 @@
+
+Subcircuit summary:
+Circuit 1: sram6t                          |Circuit 2: 01_6t_sram_cell                 
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (2)                |sky130_fd_pr__pfet_01v8 (2)                
+sky130_fd_pr__nfet_01v8 (4)                |sky130_fd_pr__nfet_01v8 (4)                
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: sram6t                          |Circuit 2: 01_6t_sram_cell                 
+-------------------------------------------|-------------------------------------------
+WL                                         |WL                                         
+BL                                         |BL                                         
+BLB                                        |BLB                                        
+GND                                        |GND                                        
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sram6t and 01_6t_sram_cell are equivalent.
+Circuits match uniquely.

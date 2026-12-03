@@ -1,0 +1,119 @@
+Flattening unmatched subcell sram6t_t in circuit sram_array_32x32 (0)(1024 instances)
+Flattening unmatched subcell 01_6t_sram_cell in circuit sram_array_32x32_sch (1)(1024 instances)
+
+Subcircuit summary:
+Circuit 1: sram_array_32x32                |Circuit 2: sram_array_32x32_sch            
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (2048)             |sky130_fd_pr__pfet_01v8 (2048)             
+sky130_fd_pr__nfet_01v8 (4096)             |sky130_fd_pr__nfet_01v8 (4096)             
+Number of devices: 6144                    |Number of devices: 6144                    
+Number of nets: 2146                       |Number of nets: 2146                       
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: sram_array_32x32                |Circuit 2: sram_array_32x32_sch            
+-------------------------------------------|-------------------------------------------
+GND                                        |GND                                        
+VDD                                        |VDD                                        
+WL29                                       |WL29                                       
+WL24                                       |WL24                                       
+WL30                                       |WL30                                       
+WL7                                        |WL7                                        
+WL18                                       |WL18                                       
+WL13                                       |WL13                                       
+WL8                                        |WL8                                        
+WL0                                        |WL0                                        
+WL19                                       |WL19                                       
+WL14                                       |WL14                                       
+WL1                                        |WL1                                        
+WL25                                       |WL25                                       
+WL20                                       |WL20                                       
+WL2                                        |WL2                                        
+WL21                                       |WL21                                       
+WL26                                       |WL26                                       
+WL3                                        |WL3                                        
+WL27                                       |WL27                                       
+WL15                                       |WL15                                       
+WL16                                       |WL16                                       
+WL17                                       |WL17                                       
+WL31                                       |WL31                                       
+WL22                                       |WL22                                       
+WL23                                       |WL23                                       
+WL28                                       |WL28                                       
+WL6                                        |WL6                                        
+WL5                                        |WL5                                        
+WL4                                        |WL4                                        
+WL12                                       |WL12                                       
+WL11                                       |WL11                                       
+WL10                                       |WL10                                       
+WL9                                        |WL9                                        
+BLB10                                      |BLB10                                      
+BL10                                       |BL10                                       
+BLB21                                      |BLB21                                      
+BL21                                       |BL21                                       
+BLB0                                       |BLB0                                       
+BL0                                        |BL0                                        
+BLB9                                       |BLB9                                       
+BL9                                        |BL9                                        
+BLB20                                      |BLB20                                      
+BL20                                       |BL20                                       
+BLB31                                      |BLB31                                      
+BL31                                       |BL31                                       
+BLB8                                       |BLB8                                       
+BL8                                        |BL8                                        
+BLB19                                      |BLB19                                      
+BL19                                       |BL19                                       
+BLB30                                      |BLB30                                      
+BL30                                       |BL30                                       
+BLB18                                      |BLB18                                      
+BL18                                       |BL18                                       
+BLB29                                      |BLB29                                      
+BL29                                       |BL29                                       
+BLB7                                       |BLB7                                       
+BL7                                        |BL7                                        
+BLB28                                      |BLB28                                      
+BL28                                       |BL28                                       
+BLB17                                      |BLB17                                      
+BL17                                       |BL17                                       
+BLB6                                       |BLB6                                       
+BL6                                        |BL6                                        
+BLB27                                      |BLB27                                      
+BL27                                       |BL27                                       
+BLB16                                      |BLB16                                      
+BL16                                       |BL16                                       
+BLB26                                      |BLB26                                      
+BL26                                       |BL26                                       
+BLB5                                       |BLB5                                       
+BL5                                        |BL5                                        
+BLB4                                       |BLB4                                       
+BL4                                        |BL4                                        
+BLB15                                      |BLB15                                      
+BL15                                       |BL15                                       
+BLB25                                      |BLB25                                      
+BL25                                       |BL25                                       
+BLB11                                      |BLB11                                      
+BL11                                       |BL11                                       
+BLB24                                      |BLB24                                      
+BL24                                       |BL24                                       
+BLB13                                      |BLB13                                      
+BL13                                       |BL13                                       
+BLB3                                       |BLB3                                       
+BL3                                        |BL3                                        
+BLB14                                      |BLB14                                      
+BL14                                       |BL14                                       
+BLB2                                       |BLB2                                       
+BL2                                        |BL2                                        
+BLB23                                      |BLB23                                      
+BL23                                       |BL23                                       
+BLB12                                      |BLB12                                      
+BL12                                       |BL12                                       
+BLB1                                       |BLB1                                       
+BL1                                        |BL1                                        
+BLB22                                      |BLB22                                      
+BL22                                       |BL22                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sram_array_32x32 and sram_array_32x32_sch are equivalent.
+Circuits match uniquely.

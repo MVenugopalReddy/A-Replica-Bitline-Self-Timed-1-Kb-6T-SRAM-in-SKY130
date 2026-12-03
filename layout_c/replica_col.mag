@@ -1,0 +1,318 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795339011
+<< nwell >>
+rect 366 6016 836 6376
+rect 366 -360 836 0
+<< psubdiff >>
+rect 219 6183 303 6199
+rect 219 6149 244 6183
+rect 278 6149 303 6183
+rect 219 6133 303 6149
+rect 899 6183 983 6199
+rect 899 6149 924 6183
+rect 958 6149 983 6183
+rect 899 6133 983 6149
+rect 219 -133 303 -117
+rect 219 -167 244 -133
+rect 278 -167 303 -133
+rect 219 -183 303 -167
+rect 899 -133 983 -117
+rect 899 -167 924 -133
+rect 958 -167 983 -133
+rect 899 -183 983 -167
+<< nsubdiff >>
+rect 402 6323 486 6339
+rect 402 6289 427 6323
+rect 461 6289 486 6323
+rect 402 6273 486 6289
+rect 716 6323 800 6339
+rect 716 6289 741 6323
+rect 775 6289 800 6323
+rect 716 6273 800 6289
+rect 402 -273 486 -257
+rect 402 -307 427 -273
+rect 461 -307 486 -273
+rect 402 -323 486 -307
+rect 716 -273 800 -257
+rect 716 -307 741 -273
+rect 775 -307 800 -273
+rect 716 -323 800 -307
+<< psubdiffcont >>
+rect 244 6149 278 6183
+rect 924 6149 958 6183
+rect 244 -167 278 -133
+rect 924 -167 958 -133
+<< nsubdiffcont >>
+rect 427 6289 461 6323
+rect 741 6289 775 6323
+rect 427 -307 461 -273
+rect 741 -307 775 -273
+<< locali >>
+rect 411 6289 427 6323
+rect 461 6289 477 6323
+rect 725 6289 741 6323
+rect 775 6289 791 6323
+rect 228 6149 244 6183
+rect 278 6149 294 6183
+rect 908 6149 924 6183
+rect 958 6149 974 6183
+rect 228 -167 244 -133
+rect 278 -167 294 -133
+rect 908 -167 924 -133
+rect 958 -167 974 -133
+rect 411 -307 427 -273
+rect 461 -307 477 -273
+rect 725 -307 741 -273
+rect 775 -307 791 -273
+<< viali >>
+rect 427 6289 461 6323
+rect 741 6289 775 6323
+rect 244 6149 278 6183
+rect 924 6149 958 6183
+rect 244 -167 278 -133
+rect 924 -167 958 -133
+rect 427 -307 461 -273
+rect 741 -307 775 -273
+<< metal1 >>
+rect -100 6332 1302 6339
+rect -100 6280 418 6332
+rect 470 6280 732 6332
+rect 784 6280 1302 6332
+rect -100 6273 1302 6280
+rect -100 6192 1262 6199
+rect -100 6140 235 6192
+rect 287 6140 915 6192
+rect 967 6140 1262 6192
+rect -100 6133 1262 6140
+rect -60 0 -20 6016
+rect 1222 -117 1262 6133
+rect -100 -124 1262 -117
+rect -100 -176 235 -124
+rect 287 -176 915 -124
+rect 967 -176 1262 -124
+rect -100 -183 1262 -176
+rect -100 -264 1302 -257
+rect -100 -316 418 -264
+rect 470 -316 732 -264
+rect 784 -316 1302 -264
+rect -100 -323 1302 -316
+<< via1 >>
+rect 418 6323 470 6332
+rect 418 6289 427 6323
+rect 427 6289 461 6323
+rect 461 6289 470 6323
+rect 418 6280 470 6289
+rect 732 6323 784 6332
+rect 732 6289 741 6323
+rect 741 6289 775 6323
+rect 775 6289 784 6323
+rect 732 6280 784 6289
+rect 235 6183 287 6192
+rect 235 6149 244 6183
+rect 244 6149 278 6183
+rect 278 6149 287 6183
+rect 235 6140 287 6149
+rect 915 6183 967 6192
+rect 915 6149 924 6183
+rect 924 6149 958 6183
+rect 958 6149 967 6183
+rect 915 6140 967 6149
+rect 235 -133 287 -124
+rect 235 -167 244 -133
+rect 244 -167 278 -133
+rect 278 -167 287 -133
+rect 235 -176 287 -167
+rect 915 -133 967 -124
+rect 915 -167 924 -133
+rect 924 -167 958 -133
+rect 958 -167 967 -133
+rect 915 -176 967 -167
+rect 418 -273 470 -264
+rect 418 -307 427 -273
+rect 427 -307 461 -273
+rect 461 -307 470 -273
+rect 418 -316 470 -307
+rect 732 -273 784 -264
+rect 732 -307 741 -273
+rect 741 -307 775 -273
+rect 775 -307 784 -273
+rect 732 -316 784 -307
+<< metal2 >>
+rect 118 6016 178 6376
+rect 231 6192 291 6376
+rect 231 6140 235 6192
+rect 287 6140 291 6192
+rect 231 6016 291 6140
+rect 414 6332 474 6376
+rect 414 6280 418 6332
+rect 470 6280 474 6332
+rect 414 6016 474 6280
+rect 728 6332 788 6376
+rect 728 6280 732 6332
+rect 784 6280 788 6332
+rect 728 6016 788 6280
+rect 911 6192 971 6376
+rect 911 6140 915 6192
+rect 967 6140 971 6192
+rect 911 6016 971 6140
+rect 1024 6016 1084 6376
+rect 118 -360 178 0
+rect 231 -124 291 0
+rect 231 -176 235 -124
+rect 287 -176 291 -124
+rect 231 -360 291 -176
+rect 414 -264 474 0
+rect 414 -316 418 -264
+rect 470 -316 474 -264
+rect 414 -360 474 -316
+rect 728 -264 788 0
+rect 728 -316 732 -264
+rect 784 -316 788 -264
+rect 728 -360 788 -316
+rect 911 -124 971 0
+rect 911 -176 915 -124
+rect 967 -176 971 -124
+rect 911 -360 971 -176
+rect 1024 -360 1084 0
+use sram6t_d  sram6t_d_0
+timestamp 1795339010
+transform 1 0 0 0 1 1880
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_1
+timestamp 1795339010
+transform 1 0 0 0 -1 2256
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_2
+timestamp 1795339010
+transform 1 0 0 0 1 2256
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_3
+timestamp 1795339010
+transform 1 0 0 0 -1 2632
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_4
+timestamp 1795339010
+transform 1 0 0 0 1 2632
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_5
+timestamp 1795339010
+transform 1 0 0 0 -1 3008
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_6
+timestamp 1795339010
+transform 1 0 0 0 1 3008
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_7
+timestamp 1795339010
+transform 1 0 0 0 -1 3384
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_8
+timestamp 1795339010
+transform 1 0 0 0 1 3384
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_9
+timestamp 1795339010
+transform 1 0 0 0 -1 3760
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_10
+timestamp 1795339010
+transform 1 0 0 0 1 3760
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_11
+timestamp 1795339010
+transform 1 0 0 0 -1 4136
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_12
+timestamp 1795339010
+transform 1 0 0 0 1 4136
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_13
+timestamp 1795339010
+transform 1 0 0 0 -1 4512
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_14
+timestamp 1795339010
+transform 1 0 0 0 1 4512
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_15
+timestamp 1795339010
+transform 1 0 0 0 -1 4888
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_16
+timestamp 1795339010
+transform 1 0 0 0 1 4888
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_17
+timestamp 1795339010
+transform 1 0 0 0 -1 5264
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_18
+timestamp 1795339010
+transform 1 0 0 0 1 5264
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_19
+timestamp 1795339010
+transform 1 0 0 0 -1 5640
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_20
+timestamp 1795339010
+transform 1 0 0 0 1 5640
+box 0 -66 1222 254
+use sram6t_d  sram6t_d_21
+timestamp 1795339010
+transform 1 0 0 0 -1 6016
+box 0 -66 1222 254
+use sram6t_r  sram6t_r_0
+timestamp 1795339010
+transform 1 0 0 0 1 0
+box -20 -66 1202 254
+use sram6t_r  sram6t_r_1
+timestamp 1795339010
+transform 1 0 0 0 -1 376
+box -20 -66 1202 254
+use sram6t_r  sram6t_r_2
+timestamp 1795339010
+transform 1 0 0 0 1 376
+box -20 -66 1202 254
+use sram6t_r  sram6t_r_3
+timestamp 1795339010
+transform 1 0 0 0 -1 752
+box -20 -66 1202 254
+use sram6t_r  sram6t_r_4
+timestamp 1795339010
+transform 1 0 0 0 1 752
+box -20 -66 1202 254
+use sram6t_r  sram6t_r_5
+timestamp 1795339010
+transform 1 0 0 0 -1 1128
+box -20 -66 1202 254
+use sram6t_r  sram6t_r_6
+timestamp 1795339010
+transform 1 0 0 0 1 1128
+box -20 -66 1202 254
+use sram6t_r  sram6t_r_7
+timestamp 1795339010
+transform 1 0 0 0 -1 1504
+box -20 -66 1202 254
+use sram6t_r  sram6t_r_8
+timestamp 1795339010
+transform 1 0 0 0 1 1504
+box -20 -66 1202 254
+use sram6t_r  sram6t_r_9
+timestamp 1795339010
+transform 1 0 0 0 -1 1880
+box -20 -66 1202 254
+<< labels >>
+rlabel metal2 118 6336 178 6376 0 RBL
+port 1 nsew
+rlabel metal2 1024 6336 1084 6376 0 RBLB
+port 2 nsew
+rlabel metal1 -60 200 -20 240 0 RWL
+port 3 nsew
+rlabel metal1 -100 -160 -60 -140 0 GND
+port 4 nsew
+rlabel metal1 -100 -300 -60 -280 0 VDD
+port 5 nsew
+<< end >>

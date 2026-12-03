@@ -1,0 +1,27 @@
+
+Magic 8.3 revision 677 - Compiled on Sat Jul 25 01:15:05 IST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=10240]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "pex32.tcl" from command line.
+Cell sram_array_32x32 read from current working directory
+Cell sram6t_t read from current working directory
+Scaled magic input cell sram6t_t geometry by factor of 2
+Extracting sram6t_t into sram6t_t.ext:
+Processing sram6t_t
+Extracting sram_array_32x32 into sram_array_32x32.ext:
+Processing sram_array_32x32
+exttospice finished.

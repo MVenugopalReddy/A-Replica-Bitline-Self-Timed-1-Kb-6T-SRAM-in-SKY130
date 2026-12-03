@@ -1,0 +1,77 @@
+* ============================================================
+* Testbench: write driver + precharge + 6T cell (one column slice)
+* Sky130A, TT corner, VDD = 1.8 V, bit-line load 50 fF each
+* Sequence (cell starts storing 0):
+*   0-1 ns     PRECHARGE
+*   1.2-3 ns   WRITE 1  (DIN=1, WE=1, WL=1)  -> BLB pulled low, Q -> 1
+*   3-4.5 ns   PRECHARGE
+*   4.7-6.5 ns WRITE 0  (DIN=0, WE=1, WL=1)  -> BL pulled low,  Q -> 0
+*   6.5-8 ns   PRECHARGE
+*   8.2-10 ns  READ     (WE=0, WL=1)         -> BL discharges (cell holds 0)
+* ============================================================
+.lib /home/venugopal/VLSI/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* ---- Write driver (same as 03_write_driver.sch) ----
+.subckt write_driver DIN WE BL BLB VDD GND
+XMP1 DINB DIN VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMN1 DINB DIN GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMN2 BL   WE   n1  GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMN3 n1   DINB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMN4 BLB  WE   n2  GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMN5 n2   DIN  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+.ends
+
+* ---- Precharge (Module 2) ----
+.subckt precharge BL BLB PRE_B VDD
+XMP1 BL  PRE_B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP2 BLB PRE_B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP3 BLB PRE_B BL  VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+.ends
+
+* ---- 6T cell (Module 1) ----
+.subckt sram6t BL BLB WL VDD GND
+XP1 Q  QB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN1 Q  QB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XP2 QB Q  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN2 QB Q  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XN3 BL  WL Q  GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+XN4 BLB WL QB GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+.ends
+
+VDD vdd 0 1.8
+
+Xwd   din we bl blb vdd 0 write_driver
+Xpc   bl blb pre_b vdd precharge
+Xcell bl blb wl vdd 0 sram6t
+CBL  bl  0 50f
+CBLB blb 0 50f
+
+* ---- Control signals ----
+VPRE pre_b 0 PWL(0 0  1n 0 1.05n 1.8  3n 1.8 3.05n 0  4.5n 0 4.55n 1.8  6.5n 1.8 6.55n 0  8n 0 8.05n 1.8)
+VWE  we    0 PWL(0 0  1.2n 0 1.25n 1.8  2.8n 1.8 2.85n 0  4.7n 0 4.75n 1.8  6.3n 1.8 6.35n 0)
+VDIN din   0 PWL(0 1.8  4n 1.8 4.05n 0)
+VWL  wl    0 PWL(0 0  1.3n 0 1.35n 1.8  2.8n 1.8 2.85n 0  4.8n 0 4.85n 1.8  6.3n 1.8 6.35n 0  8.2n 0 8.25n 1.8  10n 1.8 10.05n 0)
+
+.ic V(Xcell.Q)=0 V(Xcell.QB)=1.8 V(bl)=1.8 V(blb)=1.8
+.tran 5p 10.5n uic
+
+* ---- Measurements ----
+* Driver strength: WE rises (50%) -> BLB pulled below 10% VDD (write 1)
+.meas tran t_drive_blb TRIG v(we) VAL=0.9 RISE=1 TARG v(blb) VAL=0.18 FALL=1
+* Driver strength: WE rises (50%) -> BL pulled below 10% VDD (write 0)
+.meas tran t_drive_bl  TRIG v(we) VAL=0.9 RISE=2 TARG v(bl)  VAL=0.18 FALL=1
+* Write 1 through real driver: WL rises (50%) -> Q rises to 50%
+.meas tran t_write1 TRIG v(wl) VAL=0.9 RISE=1 TARG v(Xcell.Q) VAL=0.9 RISE=1
+* Write 0 through real driver: WL rises (50%) -> Q falls to 50%
+.meas tran t_write0 TRIG v(wl) VAL=0.9 RISE=2 TARG v(Xcell.Q) VAL=0.9 FALL=1
+* Stored values after each write
+.meas tran q_after_w1 FIND v(Xcell.Q) AT=4n
+.meas tran q_after_w0 FIND v(Xcell.Q) AT=7.5n
+* Read check: BL drops (cell holds 0), BLB stays high
+.meas tran t_read TRIG v(wl) VAL=0.9 RISE=3 TARG par('v(blb)-v(bl)') VAL=0.1 RISE=1 TD=8.2n
+
+.control
+run
+plot v(din)+12 v(we)+8 v(wl)+4 v(Xcell.Q)+4 v(bl) v(blb) title 'Write driver: DIN(+12) WE(+8) WL,Q(+4) | BL,BLB'
+.endc
+.end

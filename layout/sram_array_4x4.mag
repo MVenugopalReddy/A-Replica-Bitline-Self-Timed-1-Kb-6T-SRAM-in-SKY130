@@ -1,0 +1,181 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795281285
+<< poly >>
+rect 0 3264 30 3294
+rect 0 2184 30 2214
+rect 0 1104 30 1134
+rect 0 24 30 54
+<< locali >>
+rect 20 4280 54 4320
+rect 730 4280 764 4320
+rect 804 4280 838 4320
+rect 1514 4280 1548 4320
+rect 1588 4280 1622 4320
+rect 2298 4280 2332 4320
+rect 2372 4280 2406 4320
+rect 3082 4280 3116 4320
+<< metal1 >>
+rect -220 4257 40 4264
+rect -220 4205 -216 4257
+rect -164 4205 40 4257
+rect -220 4198 40 4205
+rect -120 3589 40 3596
+rect -120 3537 -116 3589
+rect -64 3537 40 3589
+rect -120 3530 40 3537
+rect -220 3177 40 3184
+rect -220 3125 -216 3177
+rect -164 3125 40 3177
+rect -220 3118 40 3125
+rect -120 2509 40 2516
+rect -120 2457 -116 2509
+rect -64 2457 40 2509
+rect -120 2450 40 2457
+rect -220 2097 40 2104
+rect -220 2045 -216 2097
+rect -164 2045 40 2097
+rect -220 2038 40 2045
+rect -120 1429 40 1436
+rect -120 1377 -116 1429
+rect -64 1377 40 1429
+rect -120 1370 40 1377
+rect -220 1017 40 1024
+rect -220 965 -216 1017
+rect -164 965 40 1017
+rect -220 958 40 965
+rect -120 349 40 356
+rect -120 297 -116 349
+rect -64 297 40 349
+rect -120 290 40 297
+<< via1 >>
+rect -216 4205 -164 4257
+rect -116 3537 -64 3589
+rect -216 3125 -164 3177
+rect -116 2457 -64 2509
+rect -216 2045 -164 2097
+rect -116 1377 -64 1429
+rect -216 965 -164 1017
+rect -116 297 -64 349
+<< metal2 >>
+rect -220 4257 -160 4320
+rect -220 4205 -216 4257
+rect -164 4205 -160 4257
+rect -220 3177 -160 4205
+rect -220 3125 -216 3177
+rect -164 3125 -160 3177
+rect -220 2097 -160 3125
+rect -220 2045 -216 2097
+rect -164 2045 -160 2097
+rect -220 1017 -160 2045
+rect -220 965 -216 1017
+rect -164 965 -160 1017
+rect -220 0 -160 965
+rect -120 3589 -60 4320
+rect -120 3537 -116 3589
+rect -64 3537 -60 3589
+rect -120 2509 -60 3537
+rect -120 2457 -116 2509
+rect -64 2457 -60 2509
+rect -120 1429 -60 2457
+rect -120 1377 -116 1429
+rect -64 1377 -60 1429
+rect -120 349 -60 1377
+rect -120 297 -116 349
+rect -64 297 -60 349
+rect -120 0 -60 297
+use sram6t_t  sram6t_t_0
+timestamp 1795281281
+transform 1 0 -40 0 1 200
+box 40 -200 824 880
+use sram6t_t  sram6t_t_1
+timestamp 1795281281
+transform 1 0 744 0 1 200
+box 40 -200 824 880
+use sram6t_t  sram6t_t_2
+timestamp 1795281281
+transform 1 0 1528 0 1 200
+box 40 -200 824 880
+use sram6t_t  sram6t_t_3
+timestamp 1795281281
+transform 1 0 2312 0 1 200
+box 40 -200 824 880
+use sram6t_t  sram6t_t_4
+timestamp 1795281281
+transform 1 0 -40 0 1 1280
+box 40 -200 824 880
+use sram6t_t  sram6t_t_5
+timestamp 1795281281
+transform 1 0 744 0 1 1280
+box 40 -200 824 880
+use sram6t_t  sram6t_t_6
+timestamp 1795281281
+transform 1 0 1528 0 1 1280
+box 40 -200 824 880
+use sram6t_t  sram6t_t_7
+timestamp 1795281281
+transform 1 0 2312 0 1 1280
+box 40 -200 824 880
+use sram6t_t  sram6t_t_8
+timestamp 1795281281
+transform 1 0 -40 0 1 2360
+box 40 -200 824 880
+use sram6t_t  sram6t_t_9
+timestamp 1795281281
+transform 1 0 744 0 1 2360
+box 40 -200 824 880
+use sram6t_t  sram6t_t_10
+timestamp 1795281281
+transform 1 0 1528 0 1 2360
+box 40 -200 824 880
+use sram6t_t  sram6t_t_11
+timestamp 1795281281
+transform 1 0 2312 0 1 2360
+box 40 -200 824 880
+use sram6t_t  sram6t_t_12
+timestamp 1795281281
+transform 1 0 -40 0 1 3440
+box 40 -200 824 880
+use sram6t_t  sram6t_t_13
+timestamp 1795281281
+transform 1 0 744 0 1 3440
+box 40 -200 824 880
+use sram6t_t  sram6t_t_14
+timestamp 1795281281
+transform 1 0 1528 0 1 3440
+box 40 -200 824 880
+use sram6t_t  sram6t_t_15
+timestamp 1795281281
+transform 1 0 2312 0 1 3440
+box 40 -200 824 880
+<< labels >>
+rlabel locali 20 4280 54 4320 0 BL0
+port 1 nsew
+rlabel locali 730 4280 764 4320 0 BLB0
+port 2 nsew
+rlabel locali 804 4280 838 4320 0 BL1
+port 3 nsew
+rlabel locali 1514 4280 1548 4320 0 BLB1
+port 4 nsew
+rlabel locali 1588 4280 1622 4320 0 BL2
+port 5 nsew
+rlabel locali 2298 4280 2332 4320 0 BLB2
+port 6 nsew
+rlabel locali 2372 4280 2406 4320 0 BL3
+port 7 nsew
+rlabel locali 3082 4280 3116 4320 0 BLB3
+port 8 nsew
+rlabel poly 0 24 30 54 0 WL0
+port 9 nsew
+rlabel poly 0 1104 30 1134 0 WL1
+port 10 nsew
+rlabel poly 0 2184 30 2214 0 WL2
+port 11 nsew
+rlabel poly 0 3264 30 3294 0 WL3
+port 12 nsew
+rlabel metal2 -220 20 -160 80 0 VDD
+port 13 nsew
+rlabel metal2 -120 20 -60 80 0 GND
+port 14 nsew
+<< end >>

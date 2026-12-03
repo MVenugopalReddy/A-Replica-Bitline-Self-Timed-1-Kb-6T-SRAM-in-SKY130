@@ -1,0 +1,249 @@
+** sch_path: /home/venugopal/VLSI/SRAM_1KB/xschem/05_decoder5x32.sch
+.subckt 05_decoder5x32 A0 A1 A2 A3 A4 EN WL0 WL1 WL2 WL3 WL4 WL5 WL6 WL7 WL8 WL9 WL10 WL11 WL12 WL13 WL14 WL15 WL16 WL17 WL18
++ WL19 WL20 WL21 WL22 WL23 WL24 WL25 WL26 WL27 WL28 WL29 WL30 WL31 VDD GND
+*.iopin A0
+*.iopin A1
+*.iopin A2
+*.iopin A3
+*.iopin A4
+*.iopin EN
+*.iopin WL0
+*.iopin WL1
+*.iopin WL2
+*.iopin WL3
+*.iopin WL4
+*.iopin WL5
+*.iopin WL6
+*.iopin WL7
+*.iopin WL8
+*.iopin WL9
+*.iopin WL10
+*.iopin WL11
+*.iopin WL12
+*.iopin WL13
+*.iopin WL14
+*.iopin WL15
+*.iopin WL16
+*.iopin WL17
+*.iopin WL18
+*.iopin WL19
+*.iopin WL20
+*.iopin WL21
+*.iopin WL22
+*.iopin WL23
+*.iopin WL24
+*.iopin WL25
+*.iopin WL26
+*.iopin WL27
+*.iopin WL28
+*.iopin WL29
+*.iopin WL30
+*.iopin WL31
+*.iopin VDD
+*.iopin GND
+xpre_lo A0 A1 P0 P1 P2 P3 VDD GND 06_decoder2x4
+xpre_hi A2 A3 A4 Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND decoder3x8
+xg0 P0 Q0 EN WLB0 VDD GND nand3
+xd0 WLB0 WL0 VDD GND wldrv
+xg1 P1 Q0 EN WLB1 VDD GND nand3
+xd1 WLB1 WL1 VDD GND wldrv
+xg2 P2 Q0 EN WLB2 VDD GND nand3
+xd2 WLB2 WL2 VDD GND wldrv
+xg3 P3 Q0 EN WLB3 VDD GND nand3
+xd3 WLB3 WL3 VDD GND wldrv
+xg4 P0 Q1 EN WLB4 VDD GND nand3
+xd4 WLB4 WL4 VDD GND wldrv
+xg5 P1 Q1 EN WLB5 VDD GND nand3
+xd5 WLB5 WL5 VDD GND wldrv
+xg6 P2 Q1 EN WLB6 VDD GND nand3
+xd6 WLB6 WL6 VDD GND wldrv
+xg7 P3 Q1 EN WLB7 VDD GND nand3
+xd7 WLB7 WL7 VDD GND wldrv
+xg8 P0 Q2 EN WLB8 VDD GND nand3
+xd8 WLB8 WL8 VDD GND wldrv
+xg9 P1 Q2 EN WLB9 VDD GND nand3
+xd9 WLB9 WL9 VDD GND wldrv
+xg10 P2 Q2 EN WLB10 VDD GND nand3
+xd10 WLB10 WL10 VDD GND wldrv
+xg11 P3 Q2 EN WLB11 VDD GND nand3
+xd11 WLB11 WL11 VDD GND wldrv
+xg12 P0 Q3 EN WLB12 VDD GND nand3
+xd12 WLB12 WL12 VDD GND wldrv
+xg13 P1 Q3 EN WLB13 VDD GND nand3
+xd13 WLB13 WL13 VDD GND wldrv
+xg14 P2 Q3 EN WLB14 VDD GND nand3
+xd14 WLB14 WL14 VDD GND wldrv
+xg15 P3 Q3 EN WLB15 VDD GND nand3
+xd15 WLB15 WL15 VDD GND wldrv
+xg16 P0 Q4 EN WLB16 VDD GND nand3
+xd16 WLB16 WL16 VDD GND wldrv
+xg17 P1 Q4 EN WLB17 VDD GND nand3
+xd17 WLB17 WL17 VDD GND wldrv
+xg18 P2 Q4 EN WLB18 VDD GND nand3
+xd18 WLB18 WL18 VDD GND wldrv
+xg19 P3 Q4 EN WLB19 VDD GND nand3
+xd19 WLB19 WL19 VDD GND wldrv
+xg20 P0 Q5 EN WLB20 VDD GND nand3
+xd20 WLB20 WL20 VDD GND wldrv
+xg21 P1 Q5 EN WLB21 VDD GND nand3
+xd21 WLB21 WL21 VDD GND wldrv
+xg22 P2 Q5 EN WLB22 VDD GND nand3
+xd22 WLB22 WL22 VDD GND wldrv
+xg23 P3 Q5 EN WLB23 VDD GND nand3
+xd23 WLB23 WL23 VDD GND wldrv
+xg24 P0 Q6 EN WLB24 VDD GND nand3
+xd24 WLB24 WL24 VDD GND wldrv
+xg25 P1 Q6 EN WLB25 VDD GND nand3
+xd25 WLB25 WL25 VDD GND wldrv
+xg26 P2 Q6 EN WLB26 VDD GND nand3
+xd26 WLB26 WL26 VDD GND wldrv
+xg27 P3 Q6 EN WLB27 VDD GND nand3
+xd27 WLB27 WL27 VDD GND wldrv
+xg28 P0 Q7 EN WLB28 VDD GND nand3
+xd28 WLB28 WL28 VDD GND wldrv
+xg29 P1 Q7 EN WLB29 VDD GND nand3
+xd29 WLB29 WL29 VDD GND wldrv
+xg30 P2 Q7 EN WLB30 VDD GND nand3
+xd30 WLB30 WL30 VDD GND wldrv
+xg31 P3 Q7 EN WLB31 VDD GND nand3
+xd31 WLB31 WL31 VDD GND wldrv
+.ends
+
+* expanding   symbol:  06_decoder2x4.sym # of pins=8
+** sym_path: /home/venugopal/VLSI/SRAM_1KB/xschem/06_decoder2x4.sym
+** sch_path: /home/venugopal/VLSI/SRAM_1KB/xschem/06_decoder2x4.sch
+.subckt 06_decoder2x4 A0 A1 Y0 Y1 Y2 Y3 VDD GND
+*.iopin A0
+*.iopin A1
+*.iopin Y0
+*.iopin Y1
+*.iopin Y2
+*.iopin Y3
+*.iopin VDD
+*.iopin GND
+xi0 A0 A0B VDD GND inv
+xi1 A1 A1B VDD GND inv
+xn0 A1B A0B Y0B VDD GND nand2
+xo0 Y0B Y0 VDD GND inv
+xn1 A1B A0 Y1B VDD GND nand2
+xo1 Y1B Y1 VDD GND inv
+xn2 A1 A0B Y2B VDD GND nand2
+xo2 Y2B Y2 VDD GND inv
+xn3 A1 A0 Y3B VDD GND nand2
+xo3 Y3B Y3 VDD GND inv
+.ends
+
+
+* expanding   symbol:  decoder3x8.sym # of pins=13
+** sym_path: /home/venugopal/VLSI/SRAM_1KB/xschem/decoder3x8.sym
+** sch_path: /home/venugopal/VLSI/SRAM_1KB/xschem/decoder3x8.sch
+.subckt decoder3x8 A0 A1 A2 Y0 Y1 Y2 Y3 Y4 Y5 Y6 Y7 VDD GND
+*.iopin A0
+*.iopin A1
+*.iopin A2
+*.iopin Y0
+*.iopin Y1
+*.iopin Y2
+*.iopin Y3
+*.iopin Y4
+*.iopin Y5
+*.iopin Y6
+*.iopin Y7
+*.iopin VDD
+*.iopin GND
+xi0 A0 A0B VDD GND inv
+xi1 A1 A1B VDD GND inv
+xi2 A2 A2B VDD GND inv
+xn0 A0B A1B A2B Y0B VDD GND nand3
+xo0 Y0B Y0 VDD GND inv
+xn1 A0 A1B A2B Y1B VDD GND nand3
+xo1 Y1B Y1 VDD GND inv
+xn2 A0B A1 A2B Y2B VDD GND nand3
+xo2 Y2B Y2 VDD GND inv
+xn3 A0 A1 A2B Y3B VDD GND nand3
+xo3 Y3B Y3 VDD GND inv
+xn4 A0B A1B A2 Y4B VDD GND nand3
+xo4 Y4B Y4 VDD GND inv
+xn5 A0 A1B A2 Y5B VDD GND nand3
+xo5 Y5B Y5 VDD GND inv
+xn6 A0B A1 A2 Y6B VDD GND nand3
+xo6 Y6B Y6 VDD GND inv
+xn7 A0 A1 A2 Y7B VDD GND nand3
+xo7 Y7B Y7 VDD GND inv
+.ends
+
+
+* expanding   symbol:  nand3.sym # of pins=6
+** sym_path: /home/venugopal/VLSI/SRAM_1KB/xschem/nand3.sym
+** sch_path: /home/venugopal/VLSI/SRAM_1KB/xschem/nand3.sch
+.subckt nand3 A B C Y VDD GND
+*.iopin A
+*.iopin B
+*.iopin C
+*.iopin Y
+*.iopin VDD
+*.iopin GND
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XMP2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XMP3 Y C VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XMN1 Y A n1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.26 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XMN2 n1 B n2 GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.26 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XMN3 n2 C GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.26 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+.ends
+
+
+* expanding   symbol:  wldrv.sym # of pins=4
+** sym_path: /home/venugopal/VLSI/SRAM_1KB/xschem/wldrv.sym
+** sch_path: /home/venugopal/VLSI/SRAM_1KB/xschem/wldrv.sch
+.subckt wldrv A Y VDD GND
+*.iopin A
+*.iopin Y
+*.iopin VDD
+*.iopin GND
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=3.0 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XMN1 Y A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.5 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+.ends
+
+
+* expanding   symbol:  inv.sym # of pins=4
+** sym_path: /home/venugopal/VLSI/SRAM_1KB/xschem/inv.sym
+** sch_path: /home/venugopal/VLSI/SRAM_1KB/xschem/inv.sch
+.subckt inv A Y VDD GND
+*.iopin A
+*.iopin Y
+*.iopin VDD
+*.iopin GND
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XMN1 Y A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+.ends
+
+
+* expanding   symbol:  nand2.sym # of pins=5
+** sym_path: /home/venugopal/VLSI/SRAM_1KB/xschem/nand2.sym
+** sch_path: /home/venugopal/VLSI/SRAM_1KB/xschem/nand2.sch
+.subckt nand2 A B Y VDD GND
+*.iopin A
+*.iopin B
+*.iopin Y
+*.iopin VDD
+*.iopin GND
+XMP1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XMP2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XMN1 Y A n1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.84 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+XMN2 n1 B GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.84 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1
+.ends
+

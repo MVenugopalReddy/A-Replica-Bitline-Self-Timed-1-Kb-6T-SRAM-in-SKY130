@@ -1,0 +1,148 @@
+* ============================================================
+* Testbench: 4-column slice with 4:1 column mux (Module 7)
+*   4 columns, each: precharge + 6T cell (all cells on the same WL)
+*   shared: 4:1 mux -> data lines DL/DLB -> write driver + sense amp
+* Sky130A, TT, VDD = 1.8 V, bit lines 50 fF, data lines 20 fF
+* Slots of 3 ns:
+*   slot 0-3 : WRITE column 0,1,2,3 with data 1,0,1,1  (cells start 0,1,0,0)
+*   slot 4-7 : READ  column 0,1,2,3  -> expect DOUT = 1,0,1,1
+* Unselected columns are 'half-selected' (WL on, bit lines precharged):
+* they must keep their data -> checked by q_final_* measurements.
+* ============================================================
+.lib /home/venugopal/VLSI/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* ---- 4:1 column mux (same as 07_mux4to1.sch) ----
+.subckt mux4to1 BL0 BL1 BL2 BL3 BLB0 BLB1 BLB2 BLB3 SEL0 SEL1 SEL2 SEL3 DL DLB VDD GND
+XMPI0 SELB0 SEL0 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMNI0 SELB0 SEL0 GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMNA0 BL0 SEL0 DL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMPA0 DL SELB0 BL0 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMNB0 BLB0 SEL0 DLB GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMPB0 DLB SELB0 BLB0 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMPI1 SELB1 SEL1 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMNI1 SELB1 SEL1 GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMNA1 BL1 SEL1 DL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMPA1 DL SELB1 BL1 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMNB1 BLB1 SEL1 DLB GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMPB1 DLB SELB1 BLB1 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMPI2 SELB2 SEL2 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMNI2 SELB2 SEL2 GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMNA2 BL2 SEL2 DL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMPA2 DL SELB2 BL2 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMNB2 BLB2 SEL2 DLB GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMPB2 DLB SELB2 BLB2 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMPI3 SELB3 SEL3 VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMNI3 SELB3 SEL3 GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMNA3 BL3 SEL3 DL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMPA3 DL SELB3 BL3 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMNB3 BLB3 SEL3 DLB GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMPB3 DLB SELB3 BLB3 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+.ends
+
+.subckt sense_amp BL BLB SAE DOUT DOUTB VDD GND
+XMP3 SO  SAE BL  VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP4 SOB SAE BLB VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP1 SO  SOB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+XMN1 SO  SOB TAIL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMP2 SOB SO  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+XMN2 SOB SO  TAIL GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0 nf=1
+XMN3 TAIL SAE GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMP5 DOUT  SOB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMN5 DOUT  SOB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMP6 DOUTB SO  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMN6 DOUTB SO  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+.ends
+
+* ---- Write driver (Module 3) ----
+.subckt write_driver DIN WE BL BLB VDD GND
+XMP1 DINB DIN VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMN1 DINB DIN GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMN2 BL   WE   n1  GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMN3 n1   DINB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMN4 BLB  WE   n2  GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+XMN5 n2   DIN  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1
+.ends
+
+* ---- Precharge (Module 2) ----
+.subckt precharge BL BLB PRE_B VDD
+XMP1 BL  PRE_B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP2 BLB PRE_B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.0 nf=1
+XMP3 BLB PRE_B BL  VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+.ends
+
+* ---- 6T cell (Module 1) ----
+.subckt sram6t BL BLB WL VDD GND
+XP1 Q  QB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN1 Q  QB GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XP2 QB Q  VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XN2 QB Q  GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1.0  nf=1
+XN3 BL  WL Q  GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+XN4 BLB WL QB GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+.ends
+
+VDD vdd 0 1.8
+* ---- 4 columns ----
+Xpc0  bl0 blb0 pre_b vdd precharge
+Xc0   bl0 blb0 wl vdd 0 sram6t
+CBL0  bl0  0 50f
+CBLB0 blb0 0 50f
+Xpc1  bl1 blb1 pre_b vdd precharge
+Xc1   bl1 blb1 wl vdd 0 sram6t
+CBL1  bl1  0 50f
+CBLB1 blb1 0 50f
+Xpc2  bl2 blb2 pre_b vdd precharge
+Xc2   bl2 blb2 wl vdd 0 sram6t
+CBL2  bl2  0 50f
+CBLB2 blb2 0 50f
+Xpc3  bl3 blb3 pre_b vdd precharge
+Xc3   bl3 blb3 wl vdd 0 sram6t
+CBL3  bl3  0 50f
+CBLB3 blb3 0 50f
+* ---- shared periphery on the data lines ----
+Xmux bl0 bl1 bl2 bl3 blb0 blb1 blb2 blb3 sel0 sel1 sel2 sel3 dl dlb vdd 0 mux4to1
+Xpcd dl dlb pre_b vdd precharge
+Xwd  din we dl dlb vdd 0 write_driver
+Xsa  dl dlb sae dout doutb vdd 0 sense_amp
+CDL  dl  0 20f
+CDLB dlb 0 20f
+CDO  dout  0 5f
+CDOB doutb 0 5f
+
+VPRE pre_b 0 PWL(0n 0 1n 0 1.05n 1.8 2.95n 1.8 3n 0 4n 0 4.05n 1.8 5.95n 1.8 6n 0 7n 0 7.05n 1.8 8.95n 1.8 9n 0 10n 0 10.05n 1.8 11.95n 1.8 12n 0 13n 0 13.05n 1.8 14.95n 1.8 15n 0 16n 0 16.05n 1.8 17.95n 1.8 18n 0 19n 0 19.05n 1.8 20.95n 1.8 21n 0 22n 0 22.05n 1.8 23.95n 1.8 24n 0)
+VWL wl 0 PWL(0 0 1.3n 0 1.35n 1.8 2.4n 1.8 2.45n 0 4.3n 0 4.35n 1.8 5.4n 1.8 5.45n 0 7.3n 0 7.35n 1.8 8.4n 1.8 8.45n 0 10.3n 0 10.35n 1.8 11.4n 1.8 11.45n 0 13.2n 0 13.25n 1.8 13.8n 1.8 13.85n 0 16.2n 0 16.25n 1.8 16.8n 1.8 16.85n 0 19.2n 0 19.25n 1.8 19.8n 1.8 19.85n 0 22.2n 0 22.25n 1.8 22.8n 1.8 22.85n 0)
+VWE we 0 PWL(0 0 1.2n 0 1.25n 1.8 2.4n 1.8 2.45n 0 4.2n 0 4.25n 1.8 5.4n 1.8 5.45n 0 7.2n 0 7.25n 1.8 8.4n 1.8 8.45n 0 10.2n 0 10.25n 1.8 11.4n 1.8 11.45n 0)
+VSEL0 sel0 0 PWL(0 0 1.1n 0 1.15n 1.8 2.6n 1.8 2.65n 0 13.1n 0 13.15n 1.8 14.2n 1.8 14.25n 0)
+VSEL1 sel1 0 PWL(0 0 4.1n 0 4.15n 1.8 5.6n 1.8 5.65n 0 16.1n 0 16.15n 1.8 17.2n 1.8 17.25n 0)
+VSEL2 sel2 0 PWL(0 0 7.1n 0 7.15n 1.8 8.6n 1.8 8.65n 0 19.1n 0 19.15n 1.8 20.2n 1.8 20.25n 0)
+VSEL3 sel3 0 PWL(0 0 10.1n 0 10.15n 1.8 11.6n 1.8 11.65n 0 22.1n 0 22.15n 1.8 23.2n 1.8 23.25n 0)
+VDIN din 0 PWL(0 1.8 3.5n 1.8 3.55n 0 6.5n 0 6.55n 1.8)
+VSAE sae 0 PWL(0 0 13.35n 0 13.4n 1.8 14.6n 1.8 14.65n 0 16.35n 0 16.4n 1.8 17.6n 1.8 17.65n 0 19.35n 0 19.4n 1.8 20.6n 1.8 20.65n 0 22.35n 0 22.4n 1.8 23.6n 1.8 23.65n 0)
+
+.ic V(Xc0.Q)=0 V(Xc0.QB)=1.8 V(Xc1.Q)=1.8 V(Xc1.QB)=0 V(Xc2.Q)=0 V(Xc2.QB)=1.8 V(Xc3.Q)=0 V(Xc3.QB)=1.8
+.tran 5p 24n uic
+
+* ---- cell contents after all writes (expect 1,0,1,1 -> 1.8,0,1.8,1.8 V) ----
+.meas tran q0_after_writes FIND v(Xc0.Q) AT=12n
+.meas tran q1_after_writes FIND v(Xc1.Q) AT=12n
+.meas tran q2_after_writes FIND v(Xc2.Q) AT=12n
+.meas tran q3_after_writes FIND v(Xc3.Q) AT=12n
+* ---- DOUT for each read (expect 1.8, 0, 1.8, 1.8 V) ----
+.meas tran dout_col0 FIND v(dout) AT=14.3n
+.meas tran dout_col1 FIND v(dout) AT=17.3n
+.meas tran dout_col2 FIND v(dout) AT=20.3n
+.meas tran dout_col3 FIND v(dout) AT=23.3n
+* ---- cell contents at the end (reads must not disturb) ----
+.meas tran q0_final FIND v(Xc0.Q) AT=23.5n
+.meas tran q1_final FIND v(Xc1.Q) AT=23.5n
+.meas tran q2_final FIND v(Xc2.Q) AT=23.5n
+.meas tran q3_final FIND v(Xc3.Q) AT=23.5n
+* ---- read access time through the mux: WL rises -> DOUT rises (column 0) ----
+.meas tran t_access_mux TRIG v(wl) VAL=0.9 RISE=5 TARG v(dout) VAL=0.9 RISE=1 TD=13.2n
+* ---- write delay through the mux: WL rises -> Q of column 0 rises ----
+.meas tran t_write_mux TRIG v(wl) VAL=0.9 RISE=1 TARG v(Xc0.Q) VAL=0.9 RISE=1
+
+.control
+run
+plot v(wl)+12 v(sel0)+10 v(sel1)+10 v(sel2)+10 v(sel3)+10 v(dout)+6 v(xc0.q)+3 v(xc1.q)+3 v(xc2.q)+3 v(xc3.q)+3 v(dl) v(dlb) title 'Mux: WL(+12) SEL0-3(+10) DOUT(+6) Q0-3(+3) | DL, DLB'
+.endc
+.end
